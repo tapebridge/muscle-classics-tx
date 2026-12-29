@@ -118,7 +118,7 @@
     return DEPOSIT_LINKS[l.id] || (l.category === "Mobile Stages" ? DEPOSIT_LINKS["generic-stage"] : DEPOSIT_LINKS["generic-vehicle-rv"]);
   }
   function depositButtonHtml(l) {
-    var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 939-3015 about similar units</p>';
+    var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 675-2833 about similar units</p>';
     return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
       '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Muscle Classics TX holds the buyer\'s money in escrow until delivery; the seller/owner is paid the same day of delivery. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
   }
@@ -233,7 +233,7 @@
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
       (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
       (detailLine.indexOf(INSPECTED_WORDING) === -1 ? "<p>" + INSPECTED_WORDING + "</p>" : "") +
-      '<div class="free">🚚 Delivery available — free within 50 miles</div>' +
+      '<div class="free">Delivery available — free within 50 miles</div>' +
       depositButtonHtml(l) + offerButtonHtml(l) +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
       "</div></article>";
