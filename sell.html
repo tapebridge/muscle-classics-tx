@@ -67,7 +67,7 @@ footer a{color:var(--accent2);font-weight:700}
 <section class="contact" id="submit">
 <h2>Submit your vehicle, RV, or stage</h2>
 <p><strong>Texas sellers only:</strong> we list Texas vehicles only, so you and your vehicle, RV, or stage must be in Texas to sell with us. Buyers can buy from any state.</p>
-<p>Tell us what you have. We review every submission and contact you before anything is listed. Prefer email? Send the same details and photos to <a href="mailto:contact@tapebridgeclassics.com?subject=Consignment%20listing%20submission" style="color:var(--accent2);font-weight:700">contact@tapebridgeclassics.com</a> or call <a href="tel:+13466752833" style="color:var(--accent2);font-weight:700">(346) 675-2833</a>.</p>
+<p>Tell us what you have. We review every submission and contact you before anything is listed. Prefer email? Send the same details and photos to <a href="mailto:sales@muscleclassicstx.com?subject=Consignment%20listing%20submission" style="color:var(--accent2);font-weight:700">sales@muscleclassicstx.com</a> or call <a href="tel:+13466752833" style="color:var(--accent2);font-weight:700">(346) 675-2833</a>.</p>
 <form id="sellForm" enctype="multipart/form-data">
 <label>Your name<input required name="name" autocomplete="name"></label>
 <label>Phone<input required name="phone" type="tel" autocomplete="tel"></label>
@@ -83,7 +83,7 @@ footer a{color:var(--accent2);font-weight:700}
 <select name="title_status"><option value="">Choose one</option><option>Clean title in my name</option><option>Title in hand</option><option>Bill of sale only</option><option>Other / not sure</option></select></label>
 <label class="full">Description &amp; condition<textarea name="description" placeholder="Engine, transmission, miles/hours, condition, what works, what needs attention, history — anything a buyer should know."></textarea></label>
 <label class="full">Photos of the actual unit<input name="photos" type="file" accept="image/*" multiple>
-<span class="note">Real photos only, please — front, sides, rear, interior, and engine if you have them. If photos are too large to send here, submit the form and email them to contact@tapebridgeclassics.com.</span></label>
+<span class="note">Real photos only, please — front, sides, rear, interior, and engine if you have them. If photos are too large to send here, submit the form and email them to sales@muscleclassicstx.com.</span></label>
 <label class="full check"><input required type="checkbox" name="consent" value="yes"><span>I understand this is a consignment submission for review, not a live listing. Nothing is posted until Muscle Classics TX approves it and we confirm the consignment terms in writing. I confirm I am in Texas, the unit is in Texas, the photos are of the actual unit, and I have the right to sell it.</span></label>
 <p id="status" role="status" aria-live="polite"></p>
 <button type="submit" id="submitBtn">Submit for review</button>
@@ -93,8 +93,8 @@ footer a{color:var(--accent2);font-weight:700}
 <footer><div class="footgrid">
 <div><div class="logo">Muscle Classics <span>TX</span></div><p>Classic cars, used RVs, and used mobile stages — our own inventory plus consignment units, sold through Muscle Classics TX. Delivery available — free within 50 miles. All prices are cash only — no financing.</p></div>
 <div><h3>Explore</h3><ul><li><a href="index.html#lot">Current inventory</a></li><li><a href="about.html">About us</a></li><li><a href="buying.html">How buying works</a></li><li><a href="payment.html">Payment options</a></li><li><a href="sell.html">Sell with us</a></li></ul></div>
-<div><h3>Contact</h3><p>Questions about selling, a listing, title paperwork, or delivery?</p><p><a href="tel:+13466752833">(346) 675-2833</a></p><p><a href="mailto:contact@tapebridgeclassics.com">contact@tapebridgeclassics.com</a></p><p>Delivery available — free within 50 miles; quoted beyond that.</p></div>
-</div><div class="footbase"><span>© 2026 Muscle Classics TX</span><span>Real photos · Own + consignment inventory</span></div></footer>
+<div><h3>Contact</h3><p>Questions about selling, a listing, title paperwork, or delivery?</p><p><a href="tel:+13466752833">(346) 675-2833</a></p><p><a href="mailto:sales@muscleclassicstx.com">sales@muscleclassicstx.com</a></p><p>Delivery available — free within 50 miles; quoted beyond that.</p></div>
+</div><div class="footbase"><span>© 2026 Muscle Classics TX</span><span>Real photos · Own + consignment inventory</span><span><b>Muscle Classics TX is not affiliated with Tape Bridge Classics.</b></span></div></footer>
 </div>
 <script>
 (function(){
@@ -104,21 +104,21 @@ form.addEventListener('submit',function(e){
  var fd=new FormData(form);
  var photos=form.querySelector('input[name=photos]').files,total=0;
  for(var i=0;i<photos.length;i++)total+=photos[i].size;
- if(total>10*1024*1024){status.textContent='Those photos are over 10 MB total. Please submit without photos, then email them to contact@tapebridgeclassics.com.';return;}
+ if(total>10*1024*1024){status.textContent='Those photos are over 10 MB total. Please submit without photos, then email them to sales@muscleclassicstx.com.';return;}
  var title=(fd.get('year')+' '+fd.get('make_model')).trim();
  fd.set('asking_price','$'+Number(fd.get('asking_price')).toLocaleString('en-US'));
  fd.append('_subject','Consignment submission: '+title+' — '+fd.get('asking_price'));
  fd.append('_replyto',fd.get('email'));
  fd.append('_template','table');
  btn.disabled=true;status.textContent='Sending your submission…';
- fetch('https://formsubmit.co/ajax/contact@tapebridgeclassics.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+ fetch('https://formsubmit.co/ajax/sales@muscleclassicstx.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
  .then(function(r){return r.json();})
  .then(function(j){
    if(j&&(j.success===true||j.success==='true')){status.textContent='Received — thank you. We will review your '+title+' and contact you before anything is listed.';form.reset();}
    else throw new Error('send failed');
  })
  .catch(function(){
-   status.innerHTML='Could not send automatically — <a style="color:#0b5ed7" href="mailto:contact@tapebridgeclassics.com?subject='+encodeURIComponent('Consignment submission: '+title)+'">tap here to email your submission</a> (attach your photos) or call (346) 675-2833.';
+   status.innerHTML='Could not send automatically — <a style="color:#0b5ed7" href="mailto:sales@muscleclassicstx.com?subject='+encodeURIComponent('Consignment submission: '+title)+'">tap here to email your submission</a> (attach your photos) or call (346) 675-2833.';
  })
  .finally(function(){btn.disabled=false;});
 });
