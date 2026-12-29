@@ -27,7 +27,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
-    { id: "existing-1953-ford-custom-sedan", title: "1953 Ford Custom Sedan", price: 7300, category: "Classic Cars", image: "img/ford53-1.jpg" },
+    { id: "existing-1953-ford-custom-sedan", title: "1953 Ford Custom Sedan", price: 8000, category: "Classic Cars", image: "img/ford53-1.jpg" },
     { id: "existing-apex-3224", title: "Apex 3224", price: 75000, category: "Mobile Stages", image: "img/apex3224-1.jpg" },
     { id: "existing-stageline-sl225", title: "Stageline SL225", price: 92800, category: "Mobile Stages", image: "img/sl225-1.jpg" },
     { id: "existing-2024-forest-river-solera-22nc", title: "2024 Forest River Solera 22NC", price: 14000, category: "RVs", image: "img/solera24-1.jpg" },
