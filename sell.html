@@ -58,7 +58,19 @@ footer a{color:var(--accent2);font-weight:700}
 .footbase{border-top:1px solid var(--border);margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
 @media(max-width:760px){nav a{padding:6px 7px;font-size:12px}.logo{font-size:17px}h1{font-size:48px}form{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr;gap:18px}}
+
+/* Top ticker: daily date + customers served */
+.topticker{background:linear-gradient(92deg,#041c3f,#062a5e 55%,#0b7de0);color:#fff;overflow:hidden;border-bottom:3px solid #38b6ff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;line-height:1.4;font-family:Archivo,Arial,sans-serif}
+.topticker-track{display:flex;width:max-content;animation:topticker-scroll 30s linear infinite}
+.topticker:hover .topticker-track{animation-play-state:paused}
+.topticker-item{padding:9px 30px;white-space:nowrap}
+.topticker-item b{color:#38b6ff;font-weight:800}
+@keyframes topticker-scroll{to{transform:translateX(-50%)}}
+@media(max-width:640px){.topticker{font-size:11px}.topticker-item{padding:8px 20px}}
+@media(prefers-reduced-motion:reduce){.topticker-track{animation:none;width:auto;justify-content:center}.topticker-item.dup{display:none}}
 </style></head><body>
+<div class="topticker" role="region" aria-label="67 happy customers that we have served"><div class="topticker-track"><span class="topticker-item"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span><span class="topticker-item dup" aria-hidden="true"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span><span class="topticker-item dup" aria-hidden="true"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span><span class="topticker-item"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span><span class="topticker-item dup" aria-hidden="true"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span><span class="topticker-item dup" aria-hidden="true"><span data-ticker-date>Tuesday, December 29, 2026</span> <b aria-hidden="true">•</b> 67 happy customers that we&rsquo;ve served</span></div></div>
+<script>(function(){function d(){try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());}catch(e){return new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}}function u(){var s=d();document.querySelectorAll('[data-ticker-date]').forEach(function(el){el.textContent=s;});}u();setInterval(u,60000);})();</script>
 <header><div class="head"><a class="logo" href="index.html">Muscle Classics <span>TX</span></a>
 <nav aria-label="Primary"><a href="index.html#belair">The Cars</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a><a href="sell.html" aria-current="page">Sell With Us</a><a href="about.html">About</a><a href="tel:+13466752833" aria-label="Call Muscle Classics TX at (346) 675-2833">(346) 675-2833</a></nav></div></header>
 <div class="banner">Now accepting consignment listings</div>
