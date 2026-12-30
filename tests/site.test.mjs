@@ -56,11 +56,14 @@ check("no inventory/payment claims that contradict the listings", () => {
     const s = read(p);
     assert.ok(!/\bRVs?\b/.test(s), p + " RV claim");
     assert.ok(!/mobile stage/i.test(s), p + " stage claim");
-    assert.ok(!/reserve|deposit/i.test(s), p + " reserve/deposit claim (no such button)");
-    assert.ok(!/\$500|\$2,500/.test(s), p + " deposit amount");
+    assert.match(s, /reserve/i, p + " reserve deposit");
+    assert.match(s, /\$2,500/, p + " deposit amount");
+    assert.match(s, /Stripe/, p + " Stripe");
+    assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
-    assert.match(s, /cash only/i, p + " cash only");
+    assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
+    assert.ok(!/cash only/i.test(s), p + " stale cash-only claim");
     assert.match(s, /escrow/i, p + " escrow");
     assert.match(s, /free within 50 miles/i, p + " free delivery");
   }
@@ -89,6 +92,10 @@ check("homepage inventory: 5 cars, directed prices/cities/order, SOLD banner, Ma
   assert.ok(s.includes('<div class="sold-banner">SOLD</div>'));
   assert.ok(s.includes("VIN 1JCCN87E0DT047772") && s.includes("Restored in 2025"));
   assert.equal((s.match(/>Make Offer</g) || []).length, 4, "Make Offer on the 4 available cars");
+  assert.equal((s.match(/Reserve — \$2,500 Deposit/g) || []).length, 4, "Reserve $2,500 on the 4 available cars");
+  assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 4, "4 Stripe payment links");
+  const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('id="cj7"'));
+  assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer"), "no Reserve/Make Offer on sold 3100");
   assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 5, true);
   assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 5);
 });
