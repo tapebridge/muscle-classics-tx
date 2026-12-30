@@ -66,7 +66,7 @@ check("no inventory/payment claims that contradict the listings", () => {
   }
 });
 
-check("homepage inventory: 6 cars, directed prices/cities/order, SOLD banner, Make Offer", () => {
+check("homepage inventory: 5 cars, directed prices/cities/order, SOLD banner, Make Offer", () => {
   const s = read("index.html");
   const cars = [
     ["1957 Chevrolet Bel Air", "$65,000", "Sweeney"],
@@ -74,7 +74,6 @@ check("homepage inventory: 6 cars, directed prices/cities/order, SOLD banner, Ma
     ["1972 Chevrolet Camaro Z28", "$38,000", "Nacogdoches"],
     ["1953 Chevrolet 3100", "$33,000", "Belton"],
     ["1983 Jeep CJ7", "$5,500", "Lufkin"],
-    ["1953 Ford Custom Sedan", "$8,000", "Burton"],
   ];
   let last = -1;
   for (const [title, price, city] of cars) {
@@ -84,13 +83,14 @@ check("homepage inventory: 6 cars, directed prices/cities/order, SOLD banner, Ma
     assert.ok(s.includes(price), title + " price");
     assert.ok(s.includes(city + ", Texas"), title + " city");
   }
-  assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100|cj7|ford)"/g) || []).length, 6);
-  assert.ok(s.includes("6 cars listed") && s.includes("1 sold"));
+  assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100|cj7)"/g) || []).length, 5);
+  assert.ok(s.includes("5 cars listed") && s.includes("1 sold"));
+  assert.ok(!s.includes("1953 Ford Custom Sedan"));
   assert.ok(s.includes('<div class="sold-banner">SOLD</div>'));
   assert.ok(s.includes("VIN 1JCCN87E0DT047772") && s.includes("Restored in 2025"));
-  assert.equal((s.match(/>Make Offer</g) || []).length, 5, "Make Offer on the 5 available cars");
-  assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 6, true);
-  assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 6);
+  assert.equal((s.match(/>Make Offer</g) || []).length, 4, "Make Offer on the 4 available cars");
+  assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 5, true);
+  assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 5);
 });
 
 check("accessibility basics: lang, one h1, img alt, keyboard gallery, focus styles", () => {
