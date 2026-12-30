@@ -69,14 +69,13 @@ check("no inventory/payment claims that contradict the listings", () => {
   }
 });
 
-check("homepage inventory: 5 cars, directed prices/cities/order, SOLD banner, Make Offer", () => {
+check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Make Offer", () => {
   const s = read("index.html");
   const cars = [
     ["1957 Chevrolet Bel Air", "$65,000", "Sweeney"],
     ["1965 Chevrolet Malibu", "$31,000", "Dallas"],
     ["1972 Chevrolet Camaro Z28", "$38,000", "Nacogdoches"],
     ["1953 Chevrolet 3100", "$33,000", "Belton"],
-    ["1983 Jeep CJ7", "$5,500", "Lufkin"],
   ];
   let last = -1;
   for (const [title, price, city] of cars) {
@@ -86,18 +85,18 @@ check("homepage inventory: 5 cars, directed prices/cities/order, SOLD banner, Ma
     assert.ok(s.includes(price), title + " price");
     assert.ok(s.includes(city + ", Texas"), title + " city");
   }
-  assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100|cj7)"/g) || []).length, 5);
-  assert.ok(s.includes("5 cars listed") && s.includes("1 sold"));
+  assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100)"/g) || []).length, 4);
+  assert.ok(s.includes("4 cars listed") && s.includes("1 sold"));
   assert.ok(!s.includes("1953 Ford Custom Sedan"));
   assert.ok(s.includes('<div class="sold-banner">SOLD</div>'));
-  assert.ok(s.includes("VIN 1JCCN87E0DT047772") && s.includes("Restored in 2025"));
-  assert.equal((s.match(/>Make Offer</g) || []).length, 4, "Make Offer on the 4 available cars");
-  assert.equal((s.match(/Reserve — \$2,500 Deposit/g) || []).length, 4, "Reserve $2,500 on the 4 available cars");
-  assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 4, "4 Stripe payment links");
-  const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('id="cj7"'));
-  assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer"), "no Reserve/Make Offer on sold 3100");
-  assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 5, true);
-  assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 5);
+  assert.ok(!s.includes("1983 Jeep CJ7") && !s.includes('id="cj7"'));
+  assert.equal((s.match(/>Make Offer</g) || []).length, 3, "Make Offer on the 3 available cars");
+  assert.equal((s.match(/Reserve — \$2,500 Deposit/g) || []).length, 3, "Reserve $2,500 on the 3 available cars");
+  assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 3, "3 Stripe payment links");
+  const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('id="how"'));
+  assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer") && !soldSection.includes("reserve deposit"), "no Reserve/Make Offer/chip on sold 3100");
+  assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 4, true);
+  assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 4);
 });
 
 check("accessibility basics: lang, one h1, img alt, keyboard gallery, focus styles", () => {
