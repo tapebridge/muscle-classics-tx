@@ -227,6 +227,8 @@
     "885a4840-c8a1-410b-ba67-593ae53ca903": "Classic '73 Camaro finished in metallic brown with a contrasting cream vinyl top and matching tan/cream interior. Features a cowl-induction hood, split-bumper front grille, chrome Cragar-style wheels, and a clean Chevy orange V8 under the hood. Runs and looks sharp\u2014ready for a new home.",
     "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28 finished in silver with black racing stripes. Split-bumper front end, rear spoiler, and chrome wheels with raised-white-letter tires. Located in Brownsville, Texas."
   };
+  // DW Dec 31 2026: 1970 Camaro Z28 reserved (backend has no reserved status).
+  var RESERVED_IDS = ["909b6e25-9ac5-43ba-ab31-db71201c8f98"];
   function cardHtml(l) {
     if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
@@ -298,8 +300,9 @@
     var yearMatch = String(l.title || "").match(/\b(19\d{2}|20\d{2})\b/);
     var year = yearMatch ? yearMatch[1] : "";
     var sold = l.status === "sold";
+    var reserved = !sold && RESERVED_IDS.indexOf(l.id) !== -1;
     var reserve = DEPOSIT_LINKS[l.id] || DEPOSIT_LINKS["generic-muscle-car"];
-    var actions = sold ? "" :
+    var actions = (sold || reserved) ? "" :
       '<div class="card-actions"><a class="btn-reserve" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve</a>' +
       '<a class="btn-offer" href="mailto:sales@muscleclassicstx.com?subject=' +
       encodeURIComponent("Offer - " + String(displayTitle)) + '">Make Offer</a></div>';
@@ -307,18 +310,18 @@
       ' data-title="' + escapeHtml(String(displayTitle).toLowerCase()) + '"' +
       ' data-price="' + (Number(l.price) || 0) + '" data-year="' + year + '"' +
       ' data-location="' + escapeHtml(String(l.location || "").toLowerCase()) + '"' +
-      ' data-status="' + (sold ? "sold" : "available") + '">' +
+      ' data-status="' + (sold ? "sold" : reserved ? "reserved" : "available") + '">' +
       '<div class="vehicle-photo" data-photos=\'' + escapeHtml(JSON.stringify(photos)) + '\' data-photo-title="' + title +
       '" tabindex="0" role="button" aria-label="View photos of ' + title + '">' +
       '<img src="' + escapeHtml(photos[0]) + '" alt="' + title + '" loading="lazy" data-gallery-main>' +
       '<span class="photo-count">' + photos.length + (photos.length === 1 ? " Photo" : " Photos") + "</span>" +
-      (sold ? '<div class="sold-banner">SOLD</div>' : "") + "</div>" +
+      (sold ? '<div class="sold-banner">SOLD</div>' : reserved ? '<div class="sold-banner reserved-banner">RESERVED</div>' : "") + "</div>" +
       '<div class="vehicle-body">' +
       '<div class="vehicle-top"><h2>' + title + '</h2><div class="vehicle-price">' + price + "</div></div>" +
       (location ? '<div class="vehicle-loc">' + location + "</div>" : "") +
       '<ul class="vehicle-specs">' +
       (year ? "<li><span>Year</span>" + year + "</li>" : "") +
-      "<li><span>Status</span>" + (sold ? "Sold" : "Available") + "</li>" +
+      "<li><span>Status</span>" + (sold ? "Sold" : reserved ? "Reserved" : "Available") + "</li>" +
       (vin ? "<li><span>VIN</span>" + escapeHtml(vin) + "</li>" : "<li><span>Delivery</span>Free within 50 miles</li>") +
       "</ul>" +
       '<p class="vehicle-desc">' + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
@@ -365,7 +368,7 @@
     validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken,
     INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording, PRICE_OVERRIDES: PRICE_OVERRIDES, displayPrice: displayPrice,
     MUSCLE_DYNAMIC_CUTOFF: MUSCLE_DYNAMIC_CUTOFF, MUSCLE_BASE_LISTED: MUSCLE_BASE_LISTED, MUSCLE_BASE_SOLD: MUSCLE_BASE_SOLD,
-    isMuscleListing: isMuscleListing, muscleListings: muscleListings, muscleCounts: muscleCounts, muscleCardHtml: muscleCardHtml
+    isMuscleListing: isMuscleListing, muscleListings: muscleListings, muscleCounts: muscleCounts, muscleCardHtml: muscleCardHtml, RESERVED_IDS: RESERVED_IDS
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;

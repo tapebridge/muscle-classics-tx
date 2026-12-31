@@ -108,7 +108,8 @@ nav.dealer-nav a.active{color:#fff}
 .vehicle-card:hover .vehicle-photo img{transform:scale(1.07)}
 .vehicle-photo::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(0deg,rgba(2,11,29,.82),transparent);pointer-events:none}
 .photo-count{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(2,11,29,.78);border:1px solid var(--line);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
-.sold-banner{position:absolute;top:42%;left:-12%;width:124%;z-index:2;background:#c8102e;color:#fff;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:40px;letter-spacing:10px;text-align:center;padding:6px 0;transform:rotate(-14deg);pointer-events:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.sold-banner,.reserved-banner{position:absolute;top:42%;left:-12%;width:124%;z-index:2;background:#c8102e;color:#fff;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:40px;letter-spacing:10px;text-align:center;padding:6px 0;transform:rotate(-14deg);pointer-events:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.reserved-banner{background:#0b5ed7;font-size:34px;letter-spacing:8px}
 .vehicle-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .vehicle-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .vehicle-top h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:29px;line-height:1;text-transform:uppercase;font-weight:800}
@@ -207,7 +208,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 <p>Every vehicle below is inspected before listing with titles verified. Tap a photo to see it up close, then reserve it or make an offer.</p></div>
 <div class="search-grid">
 <div class="field"><label for="q">Search inventory</label><input id="q" type="search" placeholder="Search by year, make, model, or city"></div>
-<div class="field"><label for="statusFilter">Availability</label><select id="statusFilter"><option value="">All vehicles</option><option value="available">Available</option><option value="sold">Sold</option></select></div>
+<div class="field"><label for="statusFilter">Availability</label><select id="statusFilter"><option value="">All vehicles</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></div>
 <div class="field"><label for="priceFilter">Max price</label><select id="priceFilter"><option value="">No max</option><option value="20000">Under $20,000</option><option value="40000">Under $40,000</option><option value="70000">Under $70,000</option></select></div>
 <div class="field"><label for="sortBy">Sort by</label><select id="sortBy"><option value="">Default order</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="year-desc">Year: Newest First</option><option value="year-asc">Year: Oldest First</option></select></div>
 </div></div></div>
@@ -364,6 +365,6 @@ document.addEventListener('keydown',function(e){
 })();
 </script>
 <script src="classics-config.js?v=20261231owner"></script>
-<script src="classics-core.js?v=20261231custom"></script>
+<script src="classics-core.js?v=20261231reserved"></script>
 <script src="classics-dynamic.js?v=20261231custom"></script>
 </body></html>
