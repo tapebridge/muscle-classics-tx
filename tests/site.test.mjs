@@ -65,14 +65,17 @@ check("no inventory/payment claims that contradict the listings", () => {
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
     assert.ok(!/cash only/i.test(s), p + " stale cash-only claim");
-    // Terms live on Buying/Payment/Sell only; listings stay clean (DW Dec 30).
+    // Escrow lives on About/Buying/Payment only; listings stay clean (DW Dec 31).
+    if (["about.html","buying.html","payment.html"].includes(p)) {
+      assert.match(s, /escrow/i, p + " escrow");
+    } else {
+      assert.ok(!/escrow/i.test(s), p + " no escrow");
+    }
     if (["buying.html","payment.html","sell.html"].includes(p)) {
       assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
-      assert.match(s, /escrow/i, p + " escrow");
     }
     if (p === "index.html") {
       assert.ok(!/consignment terms|no financing/i.test(s), "index listings clean");
-      assert.equal((s.match(/Escrow until delivery — seller paid same day\./g) || []).length, 4, "short escrow line on each listing");
     }
   }
 });
@@ -114,7 +117,6 @@ check("consignment terms clear on Sell page only, listings clean", () => {
     "our own vehicles plus select consignment vehicles",
     "Buyers deal with Muscle Classics TX, not the owner",
     "written consignment agreement",
-    "escrow until delivery",
     "seller is paid the same day of delivery",
     "full price must be paid and cleared before delivery and title transfer",
   ];

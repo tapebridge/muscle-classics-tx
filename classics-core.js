@@ -124,8 +124,7 @@
   }
   function depositButtonHtml(l) {
     var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 675-2833 about similar units</p>';
-    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
-      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Escrow until delivery — seller paid same day.</p>';
+    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>';
   }
   function offerButtonHtml(l) {
     if (!l || l.status === "sold") return "";
@@ -316,7 +315,6 @@
       (vin ? "<li><span>VIN</span>" + escapeHtml(vin) + "</li>" : "<li><span>Delivery</span>Free within 50 miles</li>") +
       "</ul>" +
       '<p class="vehicle-desc">' + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
-      '<p class="escrow-line">Escrow until delivery — seller paid same day.</p>' +
       actions +
       '<div class="card-contact"><a href="tel:+13466752833">Call</a><a href="sms:+13466752833">Text</a>' +
       '<a href="mailto:sales@muscleclassicstx.com">Email</a></div>' +
