@@ -215,11 +215,17 @@
   // DW Dec 30 2026: VIN added after posting (backend has no edit action).
   var VIN_OVERRIDES = {
     "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": "1GCDC14H9GS102958", // 1986 Chevrolet C10
-    "885a4840-c8a1-410b-ba67-593ae53ca903": "1S87K3N196013" // 1973 Camaro (DW Dec 30 2026)
+    "885a4840-c8a1-410b-ba67-593ae53ca903": "1S87K3N196013", // 1973 Camaro (DW Dec 30 2026)
+    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "124870N532974" // 1970 Camaro Z28 (DW Dec 31 2026)
+  };
+  // DW Dec 31 2026: title spelling fix after posting (backend has no edit).
+  var TITLE_OVERRIDES = {
+    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28"
   };
   // DW Dec 30 2026: description supplied after posting (backend has no edit).
   var DETAIL_OVERRIDES = {
-    "885a4840-c8a1-410b-ba67-593ae53ca903": "Classic '73 Camaro finished in metallic brown with a contrasting cream vinyl top and matching tan/cream interior. Features a cowl-induction hood, split-bumper front grille, chrome Cragar-style wheels, and a clean Chevy orange V8 under the hood. Runs and looks sharp\u2014ready for a new home."
+    "885a4840-c8a1-410b-ba67-593ae53ca903": "Classic '73 Camaro finished in metallic brown with a contrasting cream vinyl top and matching tan/cream interior. Features a cowl-induction hood, split-bumper front grille, chrome Cragar-style wheels, and a clean Chevy orange V8 under the hood. Runs and looks sharp\u2014ready for a new home.",
+    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28 finished in silver with black racing stripes. Split-bumper front end, rear spoiler, and chrome wheels with raised-white-letter tires. Located in Brownsville, Texas."
   };
   function cardHtml(l) {
     if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
@@ -283,7 +289,8 @@
   function muscleCardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
     if (!photos.length) return "";
-    var title = escapeHtml(l.title || "");
+    var displayTitle = TITLE_OVERRIDES[l.id] || l.title || "";
+    var title = escapeHtml(displayTitle);
     var price = formatPrice(l.price);
     var location = escapeHtml(String(l.location || "").trim());
     var detail = escapeHtml(cleanInspectionWording(String(DETAIL_OVERRIDES[l.id] || l.detail || "").trim()));
@@ -295,9 +302,9 @@
     var actions = sold ? "" :
       '<div class="card-actions"><a class="btn-reserve" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve</a>' +
       '<a class="btn-offer" href="mailto:sales@muscleclassicstx.com?subject=' +
-      encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a></div>';
+      encodeURIComponent("Offer - " + String(displayTitle)) + '">Make Offer</a></div>';
     return '<article class="vehicle-card" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '"' +
-      ' data-title="' + escapeHtml(String(l.title || "").toLowerCase()) + '"' +
+      ' data-title="' + escapeHtml(String(displayTitle).toLowerCase()) + '"' +
       ' data-price="' + (Number(l.price) || 0) + '" data-year="' + year + '"' +
       ' data-location="' + escapeHtml(String(l.location || "").toLowerCase()) + '"' +
       ' data-status="' + (sold ? "sold" : "available") + '">' +
