@@ -57,8 +57,9 @@ check("no inventory/payment claims that contradict the listings", () => {
     const s = read(p);
     assert.ok(!/\bRVs?\b/.test(s), p + " RV claim");
     assert.ok(!/mobile stage/i.test(s), p + " stage claim");
-    // Deposit amount only at Stripe checkout, not on any public page (DW Dec 31).
+    // Deposit amount only at checkout, not on any public page; no Stripe mentions (DW Dec 31).
     assert.ok(!s.includes("$2,500"), p + " no $2,500");
+    assert.ok(!s.includes("Stripe"), p + " no Stripe mention");
     assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
@@ -76,7 +77,7 @@ check("no inventory/payment claims that contradict the listings", () => {
     }
     if (p === "payment.html") {
       assert.match(s, /Contact us for payment details/, p + " contact for payment details");
-      assert.match(s, /Reserve deposit — Stripe/, p + " Stripe Reserve kept");
+      assert.match(s, /Reserve deposit — secure payment/, p + " secure-payment Reserve kept");
     }
     if (p === "index.html") {
       assert.ok(!/consignment terms|no financing/i.test(s), "index listings clean");
