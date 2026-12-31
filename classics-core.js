@@ -289,33 +289,38 @@
     var location = escapeHtml(String(l.location || "").trim());
     var detail = escapeHtml(cleanInspectionWording(String(DETAIL_OVERRIDES[l.id] || l.detail || "").trim()));
     var vin = VIN_OVERRIDES[l.id] || "";
-    if (vin && detail.indexOf(vin) === -1) detail = (detail ? detail + " " : "") + "VIN " + vin + ".";
+    var yearMatch = String(l.title || "").match(/\b(19\d{2}|20\d{2})\b/);
+    var year = yearMatch ? yearMatch[1] : "";
     var sold = l.status === "sold";
-    var thumbs = photos.length > 1
-      ? '<div class="thumbs">' + photos.map(function (p, i) {
-          return '<img src="' + escapeHtml(p) + '" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" data-thumb alt="' + title + " photo " + (i + 1) + '">';
-        }).join("") + "</div>"
-      : "";
     var reserve = DEPOSIT_LINKS[l.id] || DEPOSIT_LINKS["generic-muscle-car"];
-    var offer = sold ? "" :
-      '<div class="btns"><a class="btn" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
-      '<a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=' +
+    var actions = sold ? "" :
+      '<div class="card-actions"><a class="btn-reserve" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
+      '<a class="btn-offer" href="mailto:sales@muscleclassicstx.com?subject=' +
       encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a></div>';
-    return '<section class="listing" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
-      "<h2>" + title + "</h2>" +
-      '<div class="feature"><div>' +
-      '<div class="gallery-wrap"><img class="gallery-main" src="' + escapeHtml(photos[0]) + '" alt="' + title +
-      '" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" data-gallery-main>' +
-      (sold ? '<div class="sold-banner">SOLD</div>' : "") +
-      "</div>" + thumbs +
-      '</div><div class="card">' +
-      (location ? '<div class="loc">' + location + "</div>" : "") +
-      '<div class="price">' + price + "</div>" +
-      "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
-      "<p>Escrow until delivery — seller paid same day.</p>" +
-      offer +
-      '<p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
-      "</div></div></section>";
+    return '<article class="vehicle-card" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '"' +
+      ' data-title="' + escapeHtml(String(l.title || "").toLowerCase()) + '"' +
+      ' data-price="' + (Number(l.price) || 0) + '" data-year="' + year + '"' +
+      ' data-location="' + escapeHtml(String(l.location || "").toLowerCase()) + '"' +
+      ' data-status="' + (sold ? "sold" : "available") + '">' +
+      '<div class="vehicle-photo" data-photos=\'' + escapeHtml(JSON.stringify(photos)) + '\' data-photo-title="' + title +
+      '" tabindex="0" role="button" aria-label="View photos of ' + title + '">' +
+      '<img src="' + escapeHtml(photos[0]) + '" alt="' + title + '" loading="lazy" data-gallery-main>' +
+      '<span class="photo-count">' + photos.length + (photos.length === 1 ? " Photo" : " Photos") + "</span>" +
+      (sold ? '<div class="sold-banner">SOLD</div>' : "") + "</div>" +
+      '<div class="vehicle-body">' +
+      '<div class="vehicle-top"><h2>' + title + '</h2><div class="vehicle-price">' + price + "</div></div>" +
+      (location ? '<div class="vehicle-loc">' + location + "</div>" : "") +
+      '<ul class="vehicle-specs">' +
+      (year ? "<li><span>Year</span>" + year + "</li>" : "") +
+      "<li><span>Status</span>" + (sold ? "Sold" : "Available") + "</li>" +
+      (vin ? "<li><span>VIN</span>" + escapeHtml(vin) + "</li>" : "<li><span>Delivery</span>Free within 50 miles</li>") +
+      "</ul>" +
+      '<p class="vehicle-desc">' + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
+      '<p class="escrow-line">Escrow until delivery — seller paid same day.</p>' +
+      actions +
+      '<div class="card-contact"><a href="tel:+13466752833">Call</a><a href="sms:+13466752833">Text</a>' +
+      '<a href="mailto:sales@muscleclassicstx.com">Email</a></div>' +
+      "</div></article>";
   }
 
   // Counts = existing hardcoded listings, minus any the owner removed

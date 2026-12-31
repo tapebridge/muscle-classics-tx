@@ -46,7 +46,7 @@ check("every public page: brand footer, disclaimer, phone, email, no broken anch
     }
     for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       const t = m[1].split("?")[0];
-      if (/^(https?:|mailto:|tel:|data:)/.test(t)) continue;
+      if (/^(https?:|mailto:|tel:|sms:|data:)/.test(t)) continue;
       assert.ok(fs.existsSync(path.join(root, t === "/" ? "index.html" : t)), `${p} -> ${t}`);
     }
   }
@@ -93,7 +93,7 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
     assert.ok(s.includes(price), title + " price");
     assert.ok(s.includes(city + ", Texas"), title + " city");
   }
-  assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100)"/g) || []).length, 4);
+  assert.equal((s.match(/<article class="vehicle-card" id="(belair|malibu|camaro|chevy3100)"/g) || []).length, 4);
   assert.ok(s.includes("Current Inventory") && s.includes("4 cars listed"), "dealer inventory header with count");
   assert.ok(!/just in/i.test(s) && !s.includes("Featured") && !s.includes("1 sold") && !s.includes("data-sold-count"), "no Just in / Featured / sold-count badges over listings");
   assert.ok(!s.includes("price-tag"), "no tilted price stickers on photos");
@@ -104,9 +104,9 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
   assert.equal((s.match(/>Make Offer</g) || []).length, 3, "Make Offer on the 3 available cars");
   assert.equal((s.match(/Reserve — \$2,500 Deposit/g) || []).length, 3, "Reserve $2,500 on the 3 available cars");
   assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 3, "3 Stripe payment links");
-  const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('id="how"'));
+  const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('dealer-info'));
   assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer") && !soldSection.includes("reserve deposit"), "no Reserve/Make Offer/chip on sold 3100");
-  assert.ok(!s.includes('class="specs"'), "no spec chips under listings");
+  assert.ok(s.includes('class="inventory"') && s.includes('id="q"') && s.includes('id="sortBy"'), "dealer inventory grid + search/filter bar");
 });
 
 check("consignment terms clear on Sell page only, listings clean", () => {

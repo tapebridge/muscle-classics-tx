@@ -165,20 +165,20 @@ check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Mak
     created_at: "2027-01-01T00:00:00Z",
     photos: ["https://x.co/a.jpg", "https://x.co/b.jpg"],
   });
-  assert.ok(html.includes('<div class="price">$25,000</div>'), "price in card, dealer style");
+  assert.ok(html.includes('<div class="vehicle-price">$25,000</div>'), "price in card, dealer style");
   assert.ok(!/just in|price-tag|class="kicker"/i.test(html), "no Just in badge/kicker/price sticker on dynamic listing");
-  assert.ok(html.includes('class="gallery-main"') && html.includes("data-gallery-main"));
-  assert.ok(html.includes("data-thumb"));
+  assert.ok(html.includes('class="vehicle-card"') && html.includes("data-gallery-main") && html.includes("data-photos"));
+  assert.ok(html.includes("2 Photos"), "photo count badge");
   assert.ok(html.includes(">Make Offer</a>"));
   assert.ok(html.includes("Reserve — $2,500 Deposit") && html.includes("https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w"), "generic Muscle reserve on owner-posted car");
   const c10 = core.muscleCardHtml({ id: "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca", title: "1986 Chevrolet C10", price: 6500, status: "live", photos: ["https://x.co/a.jpg"] });
   assert.ok(c10.includes("https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v"), "C10 per-listing reserve link");
-  assert.ok(c10.includes("VIN 1GCDC14H9GS102958"), "C10 VIN shown");
+  assert.ok(c10.includes("1GCDC14H9GS102958"), "C10 VIN shown");
   assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
   assert.ok(html.includes("Escrow until delivery — seller paid same day."), "short escrow line");
   assert.ok(!/consignment terms|no financing/i.test(html), "dynamic listing clean");
   const camaro = core.muscleCardHtml({ id: "885a4840-c8a1-410b-ba67-593ae53ca903", title: "1973 Camaro", price: 19000, location: "Burton Texas", detail: "", status: "live", photos: ["https://x.co/a.jpg"] });
-  assert.ok(camaro.includes("VIN 1S87K3N196013"), "Camaro VIN override");
+  assert.ok(camaro.includes("1S87K3N196013"), "Camaro VIN override");
   assert.ok(camaro.includes("metallic brown"), "Camaro description override");
   assert.equal((html.match(/\$2,500/g) || []).length, 1, "only the Reserve button shows $2,500");
   assert.ok(!html.includes("sold-banner"));
