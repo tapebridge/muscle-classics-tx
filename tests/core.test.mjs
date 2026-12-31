@@ -180,6 +180,9 @@ check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Mak
   const camaro = core.muscleCardHtml({ id: "885a4840-c8a1-410b-ba67-593ae53ca903", title: "1973 Camaro", price: 19000, location: "Burton Texas", detail: "", status: "live", photos: ["https://x.co/a.jpg"] });
   assert.ok(camaro.includes("1S87K3N196013"), "Camaro VIN override");
   assert.ok(camaro.includes("metallic brown"), "Camaro description override");
+  assert.ok(camaro.includes('<div class="sold-banner">SOLD</div>'), "1973 Camaro SOLD banner across photo");
+  assert.ok(!camaro.includes(">Make Offer</a>") && !camaro.includes(">Reserve</a>") && !camaro.includes("buy.stripe.com"), "1973 Camaro sold: no Reserve/Make Offer buttons");
+  assert.ok(camaro.includes('data-status="sold"') && camaro.includes("<span>Status</span>Sold"), "1973 Camaro status Sold");
   const z28 = core.muscleCardHtml({ id: "909b6e25-9ac5-43ba-ab31-db71201c8f98", title: "1970 Camero", price: 33000, location: "Brownsville Texas", detail: "", status: "live", photos: ["https://x.co/a.jpg"] });
   assert.ok(z28.includes("124870N532974"), "Z28 VIN override");
   assert.ok(z28.includes("1970 Chevrolet Camaro Z28"), "Z28 title/description override");

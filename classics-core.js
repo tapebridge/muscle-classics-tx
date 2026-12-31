@@ -229,6 +229,10 @@
   };
   // DW Dec 31 2026: 1970 Camaro Z28 reserved (backend has no reserved status).
   var RESERVED_IDS = ["909b6e25-9ac5-43ba-ab31-db71201c8f98"];
+  // DW Dec 31 2026: brown 1973 Camaro sold (display override; backend
+  // status may still read live until owner marks it sold).
+  var MUSCLE_SOLD_IDS = ["885a4840-c8a1-410b-ba67-593ae53ca903"];
+  function isMuscleSold(l) { return !!l && (l.status === "sold" || MUSCLE_SOLD_IDS.indexOf(l.id) !== -1); }
   function cardHtml(l) {
     if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
@@ -279,7 +283,7 @@
   }
   function muscleCounts(listings) {
     var dyn = muscleListings(listings);
-    var sold = dyn.filter(function (l) { return l.status === "sold"; }).length;
+    var sold = dyn.filter(isMuscleSold).length;
     return { listed: MUSCLE_BASE_LISTED + dyn.length, sold: MUSCLE_BASE_SOLD + sold, dynamic: dyn.length };
   }
 
@@ -299,7 +303,7 @@
     var vin = VIN_OVERRIDES[l.id] || "";
     var yearMatch = String(l.title || "").match(/\b(19\d{2}|20\d{2})\b/);
     var year = yearMatch ? yearMatch[1] : "";
-    var sold = l.status === "sold";
+    var sold = isMuscleSold(l);
     var reserved = !sold && RESERVED_IDS.indexOf(l.id) !== -1;
     var reserve = DEPOSIT_LINKS[l.id] || DEPOSIT_LINKS["generic-muscle-car"];
     var actions = (sold || reserved) ? "" :
@@ -368,7 +372,7 @@
     validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken,
     INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording, PRICE_OVERRIDES: PRICE_OVERRIDES, displayPrice: displayPrice,
     MUSCLE_DYNAMIC_CUTOFF: MUSCLE_DYNAMIC_CUTOFF, MUSCLE_BASE_LISTED: MUSCLE_BASE_LISTED, MUSCLE_BASE_SOLD: MUSCLE_BASE_SOLD,
-    isMuscleListing: isMuscleListing, muscleListings: muscleListings, muscleCounts: muscleCounts, muscleCardHtml: muscleCardHtml, RESERVED_IDS: RESERVED_IDS
+    isMuscleListing: isMuscleListing, muscleListings: muscleListings, muscleCounts: muscleCounts, muscleCardHtml: muscleCardHtml, RESERVED_IDS: RESERVED_IDS, MUSCLE_SOLD_IDS: MUSCLE_SOLD_IDS, isMuscleSold: isMuscleSold
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;
