@@ -57,9 +57,8 @@ check("no inventory/payment claims that contradict the listings", () => {
     const s = read(p);
     assert.ok(!/\bRVs?\b/.test(s), p + " RV claim");
     assert.ok(!/mobile stage/i.test(s), p + " stage claim");
-    // $2,500 only on the Payment page / Stripe checkout (DW Dec 31).
-    if (p === "payment.html") assert.match(s, /\$2,500/, p + " deposit detail");
-    else assert.ok(!s.includes("$2,500"), p + " no $2,500");
+    // Deposit amount only at Stripe checkout, not on any public page (DW Dec 31).
+    assert.ok(!s.includes("$2,500"), p + " no $2,500");
     assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
