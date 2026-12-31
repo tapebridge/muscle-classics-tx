@@ -57,10 +57,9 @@ check("no inventory/payment claims that contradict the listings", () => {
     const s = read(p);
     assert.ok(!/\bRVs?\b/.test(s), p + " RV claim");
     assert.ok(!/mobile stage/i.test(s), p + " stage claim");
-    // $2,500 only on Reserve buttons and the Payment page (DW Dec 30).
-    const noButtons = s.replace(/Reserve — \$2,500 Deposit/g, "");
+    // $2,500 only on the Payment page / Stripe checkout (DW Dec 31).
     if (p === "payment.html") assert.match(s, /\$2,500/, p + " deposit detail");
-    else assert.ok(!noButtons.includes("$2,500"), p + " $2,500 outside Reserve button");
+    else assert.ok(!s.includes("$2,500"), p + " no $2,500");
     assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
@@ -105,7 +104,7 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
   assert.ok(s.includes('<div class="sold-banner">SOLD</div>'));
   assert.ok(!s.includes("1983 Jeep CJ7") && !s.includes('id="cj7"'));
   assert.equal((s.match(/>Make Offer</g) || []).length, 3, "Make Offer on the 3 available cars");
-  assert.equal((s.match(/Reserve — \$2,500 Deposit/g) || []).length, 3, "Reserve $2,500 on the 3 available cars");
+  assert.equal((s.match(/>Reserve<\/a>/g) || []).length, 3, "Reserve button on the 3 available cars");
   assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 3, "3 Stripe payment links");
   const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('dealer-info'));
   assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer") && !soldSection.includes("reserve deposit"), "no Reserve/Make Offer/chip on sold 3100");

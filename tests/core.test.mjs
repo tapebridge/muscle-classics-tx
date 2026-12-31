@@ -170,7 +170,7 @@ check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Mak
   assert.ok(html.includes('class="vehicle-card"') && html.includes("data-gallery-main") && html.includes("data-photos"));
   assert.ok(html.includes("2 Photos"), "photo count badge");
   assert.ok(html.includes(">Make Offer</a>"));
-  assert.ok(html.includes("Reserve — $2,500 Deposit") && html.includes("https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w"), "generic Muscle reserve on owner-posted car");
+  assert.ok(html.includes(">Reserve</a>") && html.includes("https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w"), "generic Muscle reserve on owner-posted car");
   const c10 = core.muscleCardHtml({ id: "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca", title: "1986 Chevrolet C10", price: 6500, status: "live", photos: ["https://x.co/a.jpg"] });
   assert.ok(c10.includes("https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v"), "C10 per-listing reserve link");
   assert.ok(c10.includes("1GCDC14H9GS102958"), "C10 VIN shown");
@@ -180,7 +180,7 @@ check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Mak
   const camaro = core.muscleCardHtml({ id: "885a4840-c8a1-410b-ba67-593ae53ca903", title: "1973 Camaro", price: 19000, location: "Burton Texas", detail: "", status: "live", photos: ["https://x.co/a.jpg"] });
   assert.ok(camaro.includes("1S87K3N196013"), "Camaro VIN override");
   assert.ok(camaro.includes("metallic brown"), "Camaro description override");
-  assert.equal((html.match(/\$2,500/g) || []).length, 1, "only the Reserve button shows $2,500");
+  assert.ok(!html.includes("$2,500"), "no $2,500 on homepage card");
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
   assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer") && !sold.includes("buy.stripe.com"));

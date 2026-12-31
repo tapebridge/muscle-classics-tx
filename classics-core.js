@@ -293,7 +293,7 @@
     var sold = l.status === "sold";
     var reserve = DEPOSIT_LINKS[l.id] || DEPOSIT_LINKS["generic-muscle-car"];
     var actions = sold ? "" :
-      '<div class="card-actions"><a class="btn-reserve" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
+      '<div class="card-actions"><a class="btn-reserve" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve</a>' +
       '<a class="btn-offer" href="mailto:sales@muscleclassicstx.com?subject=' +
       encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a></div>';
     return '<article class="vehicle-card" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '"' +
