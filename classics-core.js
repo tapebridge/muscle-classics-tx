@@ -114,7 +114,7 @@
     "a2a40c36-4ef4-48a1-ba77-5188d13da13e": { url: "https://buy.stripe.com/fZubJ33Guh00e980GL3VC0j", amount: 500 },
     "generic-vehicle-rv": { url: "https://buy.stripe.com/bJe7sNel87pqe98blp3VC0k", amount: 500 },
     "generic-stage": { url: "https://buy.stripe.com/eVq3cxel8h00e987593VC0l", amount: 2500 },
-    // Muscle Classics TX owner-posted cars: $2,500 reserve (DW Dec 30 2026).
+    // Muscle Classics TX owner-posted cars reserve (DW Dec 30 2026).
     "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": { url: "https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v", amount: 2500 }, // 1986 Chevrolet C10
     "generic-muscle-car": { url: "https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w", amount: 2500 },
   };
