@@ -124,7 +124,8 @@
   }
   function depositButtonHtml(l) {
     var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 675-2833 about similar units</p>';
-    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>';
+    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
+      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Escrow until delivery — seller paid same day.</p>';
   }
   function offerButtonHtml(l) {
     if (!l || l.status === "sold") return "";
@@ -214,7 +215,12 @@
   function displayPrice(l) { return (l && PRICE_OVERRIDES[l.id]) || (l && l.price); }
   // DW Dec 30 2026: VIN added after posting (backend has no edit action).
   var VIN_OVERRIDES = {
-    "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": "1GCDC14H9GS102958" // 1986 Chevrolet C10
+    "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": "1GCDC14H9GS102958", // 1986 Chevrolet C10
+    "885a4840-c8a1-410b-ba67-593ae53ca903": "1S87K3N196013" // 1973 Camaro (DW Dec 30 2026)
+  };
+  // DW Dec 30 2026: description supplied after posting (backend has no edit).
+  var DETAIL_OVERRIDES = {
+    "885a4840-c8a1-410b-ba67-593ae53ca903": "Classic '73 Camaro finished in metallic brown with a contrasting cream vinyl top and matching tan/cream interior. Features a cowl-induction hood, split-bumper front grille, chrome Cragar-style wheels, and a clean Chevy orange V8 under the hood. Runs and looks sharp\u2014ready for a new home."
   };
   function cardHtml(l) {
     if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
@@ -280,7 +286,7 @@
     var title = escapeHtml(l.title || "");
     var price = formatPrice(l.price);
     var location = escapeHtml(String(l.location || "").trim());
-    var detail = escapeHtml(cleanInspectionWording(String(l.detail || "").trim()));
+    var detail = escapeHtml(cleanInspectionWording(String(DETAIL_OVERRIDES[l.id] || l.detail || "").trim()));
     var vin = VIN_OVERRIDES[l.id] || "";
     if (vin && detail.indexOf(vin) === -1) detail = (detail ? detail + " " : "") + "VIN " + vin + ".";
     var sold = l.status === "sold";
@@ -307,6 +313,7 @@
       '<div class="price">' + price + "</div>" +
       "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
       (sold ? "<p><b>SOLD.</b></p>" : "") +
+      "<p>Escrow until delivery — seller paid same day.</p>" +
       offer +
       '<p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
       "</div></div></section>";

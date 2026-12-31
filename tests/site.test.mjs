@@ -70,7 +70,10 @@ check("no inventory/payment claims that contradict the listings", () => {
       assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
       assert.match(s, /escrow/i, p + " escrow");
     }
-    if (p === "index.html") assert.ok(!/escrow|consignment terms|no financing/i.test(s), "index listings clean");
+    if (p === "index.html") {
+      assert.ok(!/consignment terms|no financing/i.test(s), "index listings clean");
+      assert.equal((s.match(/Escrow until delivery — seller paid same day\./g) || []).length, 4, "short escrow line on each listing");
+    }
   }
 });
 

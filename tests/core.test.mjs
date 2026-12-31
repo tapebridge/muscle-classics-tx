@@ -45,7 +45,8 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes(">Reserve</a>"));
   assert.ok(!html.includes("Reserve with $"));
   assert.ok(html.includes("buy.stripe.com"));
-  assert.ok(!/escrow|financing/i.test(html), "card clean, no escrow/financing copy");
+  assert.ok(html.includes("Escrow until delivery — seller paid same day."), "short escrow line");
+  assert.ok(!/financing|consignment terms/i.test(html), "card clean");
 });
 
 check("single-photo card uses Tap to view badge and no thumbnail strip", () => {
@@ -173,7 +174,11 @@ check("muscleCardHtml matches homepage listing style: price tag, gallery, Make O
   assert.ok(c10.includes("https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v"), "C10 per-listing reserve link");
   assert.ok(c10.includes("VIN 1GCDC14H9GS102958"), "C10 VIN shown");
   assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
-  assert.ok(!/escrow|consignment terms|no financing/i.test(html), "dynamic listing clean");
+  assert.ok(html.includes("Escrow until delivery — seller paid same day."), "short escrow line");
+  assert.ok(!/consignment terms|no financing/i.test(html), "dynamic listing clean");
+  const camaro = core.muscleCardHtml({ id: "885a4840-c8a1-410b-ba67-593ae53ca903", title: "1973 Camaro", price: 19000, location: "Burton Texas", detail: "", status: "live", photos: ["https://x.co/a.jpg"] });
+  assert.ok(camaro.includes("VIN 1S87K3N196013"), "Camaro VIN override");
+  assert.ok(camaro.includes("metallic brown"), "Camaro description override");
   assert.equal((html.match(/\$2,500/g) || []).length, 1, "only the Reserve button shows $2,500");
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
