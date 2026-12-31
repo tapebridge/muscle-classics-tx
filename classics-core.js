@@ -305,6 +305,10 @@
       (sold
         ? "<p><b>SOLD.</b> Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>"
         : "<p><b>Reserve with a $2,500 deposit via Stripe</b> — applied to the purchase price. Balance by cash or wire before delivery and title transfer. Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>") +
+      '<p><b>Consignment terms:</b> Every vehicle here is sold through Muscle Classics TX — our own vehicles plus select consignment vehicles. ' +
+      'Buyers deal with Muscle Classics TX, not the owner. Titles and proof of ownership are verified, and posted vehicles are inspected by Muscle Classics TX. ' +
+      'A written consignment agreement is confirmed before a consignment vehicle is listed. Muscle Classics TX holds the buyer\'s money in escrow until delivery, ' +
+      'and the seller is paid the same day of delivery. The full price must be paid and cleared before delivery and title transfer.</p>' +
       offer +
       '<p style="margin-top:18px">Call <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
       "</div></div></section>";

@@ -100,6 +100,26 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
   assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 4);
 });
 
+check("consignment terms clear on Sell page and every listing", () => {
+  const phrases = [
+    "our own vehicles plus select consignment vehicles",
+    "Buyers deal with Muscle Classics TX, not the owner",
+    "written consignment agreement",
+    "escrow until delivery",
+    "seller is paid the same day of delivery",
+    "full price must be paid and cleared before delivery and title transfer",
+  ];
+  const sell = read("sell.html");
+  for (const phrase of phrases) assert.ok(sell.includes(phrase), "sell.html: " + phrase);
+  assert.match(sell, /[Tt]itles and proof of ownership are verified/, "sell.html titles verified");
+  assert.match(sell, /inspected by Muscle Classics TX/, "sell.html inspected");
+  const index = read("index.html");
+  assert.equal((index.match(/Consignment terms:/g) || []).length, 4, "terms on all 4 listings");
+  for (const phrase of phrases) assert.ok(index.includes(phrase), "index.html: " + phrase);
+  const core = read("classics-core.js");
+  for (const phrase of phrases) assert.ok(core.includes(phrase), "classics-core.js: " + phrase);
+});
+
 check("accessibility basics: lang, one h1, img alt, keyboard gallery, focus styles", () => {
   for (const p of PAGES) {
     const s = read(p);
