@@ -175,7 +175,7 @@ check("muscleCardHtml matches homepage listing style: price tag, gallery, Make O
   assert.ok(c10.includes("VIN 1GCDC14H9GS102958"), "C10 VIN shown");
   assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
   assert.ok(html.includes("Inspected by Muscle Classics TX"));
-  assert.ok(html.includes("$2,500 reserve deposit via Stripe"));
+  assert.equal((html.match(/\$2,500/g) || []).length, 1, "only the Reserve button shows $2,500");
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
   assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer") && !sold.includes("buy.stripe.com"));

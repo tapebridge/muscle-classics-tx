@@ -311,12 +311,11 @@
       '<div class="specs">' + (vin ? '<div class="spec">VIN ' + vin + '</div>' : "") +
       '<div class="spec">Inspected by Muscle Classics TX</div>' +
       '<div class="spec">Title &amp; ownership verified</div>' +
-      (sold ? "" : '<div class="spec">$2,500 reserve deposit via Stripe</div>') +
       '<div class="spec">Balance cash or wire — no financing</div>' +
       '<div class="spec">Free delivery within 50 miles</div></div>' +
       (sold
         ? "<p><b>SOLD.</b> Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>"
-        : "<p><b>Reserve with a $2,500 deposit via Stripe</b> — applied to the purchase price. Balance by cash or wire before delivery and title transfer. Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>") +
+        : "<p>Balance by cash or wire before delivery and title transfer. Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>") +
       '<p><b>Consignment terms:</b> Every vehicle here is sold through Muscle Classics TX — our own vehicles plus select consignment vehicles. ' +
       'Buyers deal with Muscle Classics TX, not the owner. Titles and proof of ownership are verified, and posted vehicles are inspected by Muscle Classics TX. ' +
       'A written consignment agreement is confirmed before a consignment vehicle is listed. Muscle Classics TX holds the buyer\'s money in escrow until delivery, ' +

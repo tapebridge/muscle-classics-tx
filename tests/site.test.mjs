@@ -57,9 +57,10 @@ check("no inventory/payment claims that contradict the listings", () => {
     const s = read(p);
     assert.ok(!/\bRVs?\b/.test(s), p + " RV claim");
     assert.ok(!/mobile stage/i.test(s), p + " stage claim");
-    assert.match(s, /reserve/i, p + " reserve deposit");
-    assert.match(s, /\$2,500/, p + " deposit amount");
-    assert.match(s, /Stripe/, p + " Stripe");
+    // $2,500 only on Reserve buttons and the Payment page (DW Dec 30).
+    const noButtons = s.replace(/Reserve — \$2,500 Deposit/g, "");
+    if (p === "payment.html") assert.match(s, /\$2,500/, p + " deposit detail");
+    else assert.ok(!noButtons.includes("$2,500"), p + " $2,500 outside Reserve button");
     assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
