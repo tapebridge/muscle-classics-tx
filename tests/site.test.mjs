@@ -70,8 +70,14 @@ check("no inventory/payment claims that contradict the listings", () => {
     } else {
       assert.ok(!/escrow/i.test(s), p + " no escrow");
     }
-    if (["buying.html","payment.html","sell.html"].includes(p)) {
-      assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
+    // No cash/wire/financing wording on public pages (DW Dec 31); neutral payment language only.
+    assert.ok(!/\bcash\b|\bwire\b|financing/i.test(s), p + " no cash/wire/financing wording");
+    if (["about.html","buying.html","sell.html"].includes(p)) {
+      assert.match(s, /Secure payment options — see Payment page/, p + " secure payment options");
+    }
+    if (p === "payment.html") {
+      assert.match(s, /Contact us for payment details/, p + " contact for payment details");
+      assert.match(s, /Reserve deposit — Stripe/, p + " Stripe Reserve kept");
     }
     if (p === "index.html") {
       assert.ok(!/consignment terms|no financing/i.test(s), "index listings clean");
