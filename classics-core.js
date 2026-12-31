@@ -213,6 +213,10 @@
     "b691641c-f574-4a01-b6b3-9c0d0592a076": 13000
   };
   function displayPrice(l) { return (l && PRICE_OVERRIDES[l.id]) || (l && l.price); }
+  // DW Dec 30 2026: VIN added after posting (backend has no edit action).
+  var VIN_OVERRIDES = {
+    "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": "1GCDC14H9GS102958" // 1986 Chevrolet C10
+  };
   function cardHtml(l) {
     if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
@@ -278,6 +282,8 @@
     var price = formatPrice(l.price);
     var location = escapeHtml(String(l.location || "").trim());
     var detail = escapeHtml(cleanInspectionWording(String(l.detail || "").trim()));
+    var vin = VIN_OVERRIDES[l.id] || "";
+    if (vin && detail.indexOf(vin) === -1) detail = (detail ? detail + " " : "") + "VIN " + vin + ".";
     var sold = l.status === "sold";
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function (p, i) {
@@ -302,7 +308,8 @@
       (location ? '<div class="loc">' + location + "</div>" : "") +
       '<div class="price">' + price + "</div>" +
       "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
-      '<div class="specs"><div class="spec">Inspected by Muscle Classics TX</div>' +
+      '<div class="specs">' + (vin ? '<div class="spec">VIN ' + vin + '</div>' : "") +
+      '<div class="spec">Inspected by Muscle Classics TX</div>' +
       '<div class="spec">Title &amp; ownership verified</div>' +
       (sold ? "" : '<div class="spec">$2,500 reserve deposit via Stripe</div>') +
       '<div class="spec">Balance cash or wire — no financing</div>' +
