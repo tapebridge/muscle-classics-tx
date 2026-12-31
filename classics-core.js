@@ -5,6 +5,7 @@
 
   // Owner-facing tab label -> public site category/filter name.
   var TAB_TO_CATEGORY = {
+    "Cars": "Classic Cars",
     "Vehicles": "Classic Cars",
     "RVs": "RVs",
     "Stages": "Mobile Stages",
@@ -16,6 +17,7 @@
   // Example placeholders are labelled as examples so they cannot be read
   // as a listing already sitting under each tab (DW feedback, Dec 26 2026).
   var TAB_PLACEHOLDERS = {
+    "Cars": { label: "Car", title: "Example: 1969 Chevrolet Camaro", price: "Example: $25,000" },
     "Vehicles": { label: "Vehicle", title: "Example: 1976 Ford F-100", price: "Example: $8,500" },
     "RVs": { label: "RV", title: "Example: 2019 Forest River Grey Wolf", price: "Example: $6,500" },
     "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" },
@@ -161,7 +163,9 @@
   function validateListing(input) {
     var errors = [];
     var category = TAB_TO_CATEGORY[input.category] || input.category;
-    if (CATEGORIES.indexOf(category) === -1) errors.push("Pick Vehicles, RVs, or Stages.");
+    // Muscle Classics TX is cars only — the owner page must never post
+    // another category to the shared backend from this site.
+    if (category !== "Classic Cars") errors.push("Cars only on Muscle Classics TX.");
     var title = String(input.title || "").trim();
     if (!title) errors.push("Vehicle/title is required.");
     if (title.length > 120) errors.push("Title is too long (120 characters max).");
@@ -239,6 +243,73 @@
       "</div></article>";
   }
 
+  // Muscle Classics TX dynamic feed: the backend is shared with the older
+  // Classics site, so ONLY Classic Cars created after this cutoff may
+  // render on muscleclassicstx.com (or in its owner Manage list). Older
+  // listings belong to the other site and must never leak in here.
+  var MUSCLE_DYNAMIC_CUTOFF = "2026-12-31T02:32:00Z";
+  var MUSCLE_BASE_LISTED = 4; // hardcoded homepage cars (incl. sold 3100)
+  var MUSCLE_BASE_SOLD = 1;   // 1953 Chevrolet 3100
+  function isMuscleListing(l) {
+    if (!l || l.category !== "Classic Cars") return false;
+    var t = Date.parse(l.created_at || "");
+    return isFinite(t) && t > Date.parse(MUSCLE_DYNAMIC_CUTOFF);
+  }
+  function muscleListings(listings) {
+    return (listings || []).filter(isMuscleListing);
+  }
+  function muscleCounts(listings) {
+    var dyn = muscleListings(listings);
+    var sold = dyn.filter(function (l) { return l.status === "sold"; }).length;
+    return { listed: MUSCLE_BASE_LISTED + dyn.length, sold: MUSCLE_BASE_SOLD + sold, dynamic: dyn.length };
+  }
+
+  // Homepage-style section for an owner-posted car: same markup/classes as
+  // the hardcoded listings (kicker, h2, feature, gallery-wrap + price-tag,
+  // thumbs, card, specs, Make Offer). Gallery/thumbs use data attributes
+  // wired by delegation in classics-dynamic.js — no inline user text.
+  function muscleCardHtml(l) {
+    var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
+    if (!photos.length) return "";
+    var title = escapeHtml(l.title || "");
+    var price = formatPrice(l.price);
+    var location = escapeHtml(String(l.location || "").trim());
+    var detail = escapeHtml(cleanInspectionWording(String(l.detail || "").trim()));
+    var sold = l.status === "sold";
+    var thumbs = photos.length > 1
+      ? '<div class="thumbs">' + photos.map(function (p, i) {
+          return '<img src="' + escapeHtml(p) + '" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" data-thumb alt="' + title + " photo " + (i + 1) + '">';
+        }).join("") + "</div>"
+      : "";
+    var offer = sold ? "" :
+      '<div class="btns"><a class="btn" href="mailto:sales@muscleclassicstx.com?subject=' +
+      encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a>' +
+      '<a class="btn alt" href="payment.html">Payment options</a></div>';
+    return '<section style="padding-top:0" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
+      '<div class="kicker">' + (sold ? "Sold" : "Just in") + (location ? " · " + location : "") + "</div>" +
+      "<h2>" + title + "</h2>" +
+      '<div class="feature"><div>' +
+      '<div class="gallery-wrap"><img class="gallery-main" src="' + escapeHtml(photos[0]) + '" alt="' + title +
+      '" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" data-gallery-main>' +
+      (sold ? '<div class="sold-banner">SOLD</div>' : "") +
+      '<div class="price-tag">' + price + "</div></div>" + thumbs +
+      '</div><div class="card">' +
+      (location ? '<div class="loc">' + location + "</div>" : "") +
+      '<div class="price">' + price + "</div>" +
+      "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
+      '<div class="specs"><div class="spec">Inspected by Muscle Classics TX</div>' +
+      '<div class="spec">Title &amp; ownership verified</div>' +
+      (sold ? "" : '<div class="spec">$2,500 reserve deposit via Stripe</div>') +
+      '<div class="spec">Balance cash or wire — no financing</div>' +
+      '<div class="spec">Free delivery within 50 miles</div></div>' +
+      (sold
+        ? "<p><b>SOLD.</b> Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>"
+        : "<p><b>Reserve with a $2,500 deposit via Stripe</b> — applied to the purchase price. Balance by cash or wire before delivery and title transfer. Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>") +
+      offer +
+      '<p style="margin-top:18px">Call <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
+      "</div></div></section>";
+  }
+
   // Counts = existing hardcoded listings, minus any the owner removed
   // (hiddenIds), plus live owner-posted dynamic listings.
   // Owner token may arrive as ?t= or #t= (some in-app browsers strip the
@@ -274,7 +345,9 @@
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
     validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken,
-    INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording, PRICE_OVERRIDES: PRICE_OVERRIDES, displayPrice: displayPrice
+    INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording, PRICE_OVERRIDES: PRICE_OVERRIDES, displayPrice: displayPrice,
+    MUSCLE_DYNAMIC_CUTOFF: MUSCLE_DYNAMIC_CUTOFF, MUSCLE_BASE_LISTED: MUSCLE_BASE_LISTED, MUSCLE_BASE_SOLD: MUSCLE_BASE_SOLD,
+    isMuscleListing: isMuscleListing, muscleListings: muscleListings, muscleCounts: muscleCounts, muscleCardHtml: muscleCardHtml
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;

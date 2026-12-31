@@ -72,7 +72,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 7, "RVs": 5, "Mobile Stages": 7, "Auction": 1, All: 20 });
+  assert.deepEqual(c, { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 7, "Auction": 1, All: 19 });
 });
 
 check("formatPrice", () => {
@@ -117,14 +117,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 18 });
+    { "Classic Cars": 5, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 17 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 18 });
+    { "Classic Cars": 5, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 17 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 5, "Auction": 1, All: 17 });
+    { "Classic Cars": 5, "RVs": 5, "Mobile Stages": 5, "Auction": 1, All: 16 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
@@ -138,6 +138,43 @@ check("extractOwnerToken accepts query, fragment, and pasted full link", () => {
   assert.equal(core.extractOwnerToken("#t=" + t), t);
   assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html?t=" + t), t);
   assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html"), "");
+});
+
+
+check("Muscle feed: only Classic Cars after cutoff, counts on 4 listed / 1 sold base", () => {
+  assert.equal(core.MUSCLE_DYNAMIC_CUTOFF, "2026-12-31T02:32:00Z");
+  assert.equal(core.TAB_TO_CATEGORY["Cars"], "Classic Cars");
+  const rows = [
+    { category: "Classic Cars", status: "live", created_at: "2026-12-29T04:40:22Z", title: "old" },
+    { category: "Classic Cars", status: "live", created_at: "2026-12-31T02:32:00Z", title: "at cutoff" },
+    { category: "Classic Cars", status: "live", created_at: "2026-12-31T02:32:01Z", title: "new" },
+    { category: "RVs", status: "live", created_at: "2027-01-01T00:00:00Z", title: "rv" },
+    { category: "Classic Cars", status: "sold", created_at: "2027-01-02T00:00:00Z", title: "sold new" },
+  ];
+  assert.deepEqual(core.muscleListings(rows).map((r) => r.title), ["new", "sold new"]);
+  assert.deepEqual(core.muscleCounts(rows), { listed: 6, sold: 2, dynamic: 2 });
+  assert.deepEqual(core.muscleCounts([]), { listed: 4, sold: 1, dynamic: 0 });
+  assert.equal(core.validateListing({ category: "Cars", title: "1969 Camaro", price: 25000, photos: ["x"] }).ok, true);
+  assert.equal(core.validateListing({ category: "RVs", title: "RV", price: 5000, photos: ["x"] }).ok, false);
+});
+
+check("muscleCardHtml matches homepage listing style: price tag, gallery, Make Offer", () => {
+  const html = core.muscleCardHtml({
+    id: "abc", title: "1969 Chevrolet Camaro", price: 25000, location: "Houston, Texas",
+    detail: "Clean title.", status: "live", category: "Classic Cars",
+    created_at: "2027-01-01T00:00:00Z",
+    photos: ["https://x.co/a.jpg", "https://x.co/b.jpg"],
+  });
+  assert.ok(html.includes('<div class="price-tag">$25,000</div>'));
+  assert.ok(html.includes('class="gallery-main"') && html.includes("data-gallery-main"));
+  assert.ok(html.includes("data-thumb"));
+  assert.ok(html.includes(">Make Offer</a>"));
+  assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
+  assert.ok(html.includes("Inspected by Muscle Classics TX"));
+  assert.ok(html.includes("$2,500 reserve deposit via Stripe"));
+  assert.ok(!html.includes("sold-banner"));
+  const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
+  assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer"));
 });
 
 console.log(`\n${passed} tests passed`);

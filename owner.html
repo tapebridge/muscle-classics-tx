@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Post a listing — Muscle Classics TX</title>
+<title>Post a car — Muscle Classics TX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--surface:#eef4fc;--surface2:#dbe9fa;--text:#0a2342;--dim:#4a6482;--border:#c3d6ee;--accent:#0b5ed7;--accent2:#0b5ed7}
@@ -11,7 +11,7 @@
 .logo span{color:var(--accent)}
 h1{font-family:"Barlow Condensed";font-size:40px;font-weight:700;text-transform:uppercase;line-height:1;margin:18px 0 4px}
 .sub{color:var(--dim);margin:0 0 20px;line-height:1.5}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:20px}
 .tab{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:12px;padding:14px 6px;font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase;cursor:pointer}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
 label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:16px 0 6px}
@@ -36,34 +36,28 @@ textarea{min-height:76px;resize:vertical}
 .topnav a{display:block;text-align:center;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:13px 6px;font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase}
 .topnav a.manage-link{background:var(--accent);border-color:var(--accent);color:#fff}
 section{scroll-margin-top:16px}
-.group h3{font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;margin:20px 0 10px;color:var(--accent2)}
-.row.removed{opacity:.62}
 .row button.danger{border-color:var(--accent);color:#ff7a90}
-.row button.restore{border-color:var(--accent2);color:var(--accent2)}
 </style></head><body>
 <div class="wrap">
 <div class="logo">Muscle Classics <span>TX</span></div>
 <h1>Owner page</h1>
-<p class="sub">Post a new listing, or manage every listing already on the site — delete, remove, or restore.</p>
+<p class="sub">Post a car to Muscle Classics TX, or manage the cars you posted from this page.</p>
 <nav class="topnav" aria-label="Owner page sections">
-  <a href="#post">Post a listing</a>
-  <a class="manage-link" href="#manage">Manage listings</a>
+  <a href="#post">Post a car</a>
+  <a class="manage-link" href="#manage">Manage cars</a>
 </nav>
 <section id="post">
-<h1>Post a listing</h1>
-<p class="sub">Pick where it goes, type the vehicle and price, add real photos, hit Save &amp; post. Grey text in the boxes is only an example — it is not a listing. Your listing shows on the site in that section, styled like every other listing.</p>
+<h1>Post a car</h1>
+<p class="sub">Cars only. Type the car and price, add real photos, hit Save &amp; post. Grey text in the boxes is only an example — it is not a listing. Your car shows on Muscle Classics TX styled like every other listing, with a price tag, photo gallery, and Make Offer.</p>
 
 <div class="tabs" id="tabs" role="tablist">
-  <button type="button" class="tab on" data-tab="Vehicles">Vehicles</button>
-  <button type="button" class="tab" data-tab="RVs">RVs</button>
-  <button type="button" class="tab" data-tab="Stages">Stages</button>
-  <button type="button" class="tab" data-tab="Auction">Auction</button>
+  <button type="button" class="tab on" data-tab="Cars">Cars</button>
 </div>
 
-<label for="title" id="titleLabel">Vehicle</label>
-<input id="title" placeholder="Example: 1976 Ford F-100" autocomplete="off">
+<label for="title" id="titleLabel">Car</label>
+<input id="title" placeholder="Example: 1969 Chevrolet Camaro" autocomplete="off">
 <label for="price">Price</label>
-<input id="price" placeholder="Example: $8,500" inputmode="decimal" autocomplete="off">
+<input id="price" placeholder="Example: $25,000" inputmode="decimal" autocomplete="off">
 <label for="location">Location</label>
 <input id="location" placeholder="Example: Houston, Texas" autocomplete="off">
 <label for="detail">Description / VIN (optional)</label>
@@ -79,8 +73,8 @@ section{scroll-margin-top:16px}
 </section>
 
 <section class="mine" id="manage">
-<h2>Manage listings — delete or remove</h2>
-<p class="sub">Every listing on the site is here, grouped by Vehicles, RVs, Stages, and Auction. <b>Delete</b> permanently deletes a listing you posted from this page. <b>Remove from site</b> takes an existing listing off the public site — you can <b>Restore</b> it here anytime.</p>
+<h2>Manage cars</h2>
+<p class="sub">Cars you posted from this page are here. <b>Mark sold</b> when a car sells, or <b>Delete</b> to permanently delete it. The cars already on the Muscle Classics TX homepage stay as they are.</p>
 <div class="msg" id="manageMsg" role="status"></div>
 <div id="mineList"><p class="sub">Loading…</p></div>
 </section>
@@ -88,8 +82,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261227stripe"></script>
-<script src="classics-core.js?v=20261227stripe"></script>
+<script src="classics-config.js?v=20261231owner"></script>
+<script src="classics-core.js?v=20261231owner"></script>
 <script>
 (function () {
   "use strict";
@@ -121,7 +115,7 @@ section{scroll-margin-top:16px}
     token = storedToken();
   }
 
-  var tab = "Vehicles";
+  var tab = "Cars";
   var photoFiles = []; // {name,type,dataUrl}
   var $ = function (id) { return document.getElementById(id); };
 
@@ -219,32 +213,16 @@ section{scroll-margin-top:16px}
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
         if (token !== "mock-owner-token") return reject(new Error("Unauthorized"));
-        var rows = [], hidden = [], sold = [];
+        var rows = [];
         try { rows = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); } catch (e) {}
-        try { hidden = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); } catch (e) {}
-        try { sold = JSON.parse(localStorage.getItem("classics_mock_sold") || "[]"); } catch (e) {}
         function save() { localStorage.setItem("classics_mock_listings", JSON.stringify(rows)); }
-        function saveHidden() { localStorage.setItem("classics_mock_hidden", JSON.stringify(hidden)); }
-        function saveSold() { localStorage.setItem("classics_mock_sold", JSON.stringify(sold)); }
         if (action === "create") {
           var v = core.validateListing(payload);
           if (!v.ok) return reject(new Error(v.errors.join("\n")));
           var row = Object.assign({ id: "mock-" + Date.now(), status: "live", created_at: new Date().toISOString() }, v.value);
           rows.unshift(row); save(); return resolve({ listing: row });
         }
-        if (action === "list") return resolve({ listings: rows, hidden: hidden, sold: sold });
-        if (action === "mark_sold_existing" || action === "unmark_sold_existing") {
-          if (!core.isExistingListingId(payload.listing_id || payload.id)) return reject(new Error("Unknown existing listing"));
-          if (action === "mark_sold_existing" && sold.indexOf(payload.listing_id || payload.id) === -1) sold.push(payload.listing_id || payload.id);
-          if (action === "unmark_sold_existing") sold = sold.filter(function (id) { return id !== (payload.listing_id || payload.id); });
-          saveSold(); return resolve({ ok: true, sold: sold });
-        }
-        if (action === "hide_existing" || action === "restore_existing") {
-          if (!core.isExistingListingId(payload.listing_id || payload.id)) return reject(new Error("Unknown existing listing"));
-          if (action === "hide_existing" && hidden.indexOf(payload.listing_id || payload.id) === -1) hidden.push(payload.listing_id || payload.id);
-          if (action === "restore_existing") hidden = hidden.filter(function (id) { return id !== (payload.listing_id || payload.id); });
-          saveHidden(); return resolve({ ok: true, hidden: hidden });
-        }
+        if (action === "list") return resolve({ listings: rows });
         if (action === "mark_sold" || action === "delete") {
           var i = rows.findIndex(function (r) { return r.id === payload.id; });
           if (i === -1) return reject(new Error("Listing not found"));
@@ -268,7 +246,7 @@ section{scroll-margin-top:16px}
     $("save").disabled = true;
     showMsg("Posting…", false);
     api("create", input).then(function () {
-      showMsg("Posted. It's live in " + v.value.category + " on Muscle Classics TX.", false);
+      showMsg("Posted. It's live on Muscle Classics TX.", false);
       $("title").value = $("price").value = $("location").value = $("detail").value = "";
       photoFiles = []; renderPreviews();
       loadMine();
@@ -280,65 +258,28 @@ section{scroll-margin-top:16px}
   function dynamicRow(r) {
     var img = (r.photos || []).map(core.safePhotoUrl).filter(Boolean)[0] || "";
     return '<div class="row">' + (img ? '<img src="' + core.escapeHtml(img) + '" alt="">' : "") +
-      '<div><div class="t">' + core.escapeHtml(String(r.title || "").trim().toLowerCase() === "197o chevelle" ? "1970 Chevrolet Chevelle" : r.title) + '</div>' +
-      '<div class="p">' + core.formatPrice(core.displayPrice(r)) + '</div>' +
-      '<div class="s">Posted by you · ' + (r.status === "sold" ? "Sold" : "Live on site") + "</div></div>" +
+      '<div><div class="t">' + core.escapeHtml(r.title) + '</div>' +
+      '<div class="p">' + core.formatPrice(r.price) + '</div>' +
+      '<div class="s">Posted by you · ' + (r.status === "sold" ? "Sold" : "Live on Muscle Classics TX") + "</div></div>" +
       '<div class="acts">' +
       (r.status !== "sold" ? '<button data-sold="' + core.escapeHtml(r.id) + '">Mark sold</button>' : "") +
       '<button class="danger" data-del="' + core.escapeHtml(r.id) + '" data-title="' + core.escapeHtml(r.title) + '">Delete</button></div></div>';
   }
 
-  function existingRow(l, hiddenIds, readOnly, soldIds) {
-    var removed = hiddenIds.indexOf(l.id) !== -1;
-    var isSold = (soldIds || []).indexOf(l.id) !== -1;
-    return '<div class="row' + (removed ? " removed" : "") + '">' +
-      '<img src="' + core.escapeHtml(l.image) + '" alt="">' +
-      '<div><div class="t">' + core.escapeHtml(l.title) + '</div>' +
-      '<div class="p">' + core.formatPrice(l.price) + '</div>' +
-      '<div class="s">' + (removed ? "Removed from site" : isSold ? "Sold" : "Live on site") + "</div></div>" +
-      (readOnly ? "" : '<div class="acts">' + (removed
-        ? (isSold
-          ? '<button class="restore" data-unsold-existing="' + core.escapeHtml(l.id) + '">Unmark sold</button>'
-          : '<button data-sold-existing="' + core.escapeHtml(l.id) + '">Mark sold</button>') +
-          '<button class="restore" data-restore="' + core.escapeHtml(l.id) + '">Restore</button>'
-        : (isSold
-          ? '<button class="restore" data-unsold-existing="' + core.escapeHtml(l.id) + '">Unmark sold</button>'
-          : '<button data-sold-existing="' + core.escapeHtml(l.id) + '">Mark sold</button>') +
-          '<button class="danger" data-remove="' + core.escapeHtml(l.id) + '" data-title="' + core.escapeHtml(l.title) + '">Remove from site</button>') +
-      "</div>") + "</div>";
-  }
-
-  function renderManage(rows, hiddenIds, soldIds) {
-    var html = ["Vehicles", "RVs", "Stages", "Auction"].map(function (tabName) {
-      var category = core.TAB_TO_CATEGORY[tabName];
-      var dyn = rows.filter(function (r) { return r.category === category; });
-      var existing = core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; });
-      return '<div class="group"><h3>' + tabName + "</h3>" +
-        dyn.map(dynamicRow).join("") +
-        existing.map(function (l) { return existingRow(l, hiddenIds, false, soldIds || []); }).join("") +
-        "</div>";
-    }).join("");
-    $("mineList").innerHTML = html;
+  // Cars only, and only cars posted for Muscle Classics TX (after the
+  // cutoff) — older listings on the shared backend belong to the other
+  // site and never show or get deleted from here.
+  function renderManage(rows) {
+    var cars = core.muscleListings(rows);
+    $("mineList").innerHTML = cars.length
+      ? cars.map(dynamicRow).join("")
+      : '<p class="sub">No cars posted from this page yet. Post a car above and it will show here and on Muscle Classics TX.</p>';
 
     $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
       b.onclick = function () {
         b.disabled = true; manageMsg("Marking sold…", false);
         api("mark_sold", { id: b.dataset.sold, listing_id: b.dataset.sold }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
           .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
-      };
-    });
-    $("mineList").querySelectorAll("[data-sold-existing]").forEach(function (b) {
-      b.onclick = function () {
-        b.disabled = true; manageMsg("Marking sold…", false);
-        api("mark_sold_existing", { id: b.dataset.soldExisting, listing_id: b.dataset.soldExisting }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
-          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
-      };
-    });
-    $("mineList").querySelectorAll("[data-unsold-existing]").forEach(function (b) {
-      b.onclick = function () {
-        b.disabled = true; manageMsg("Unmarking sold…", false);
-        api("unmark_sold_existing", { id: b.dataset.unsoldExisting, listing_id: b.dataset.unsoldExisting }).then(function () { manageMsg("Back to live.", false); loadMine(); })
-          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not unmark sold.", true); });
       };
     });
     $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
@@ -350,52 +291,28 @@ section{scroll-margin-top:16px}
         });
       };
     });
-    $("mineList").querySelectorAll("[data-remove]").forEach(function (b) {
-      b.onclick = function () {
-        armConfirm(b, "Tap again to REMOVE", function () {
-          manageMsg("Removing from site…", false);
-          api("hide_existing", { id: b.dataset.remove, listing_id: b.dataset.remove }).then(function () { manageMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
-            .catch(function (e) { manageMsg(e.message || "Could not remove it. Try again.", true); loadMine(); });
-        });
-      };
-    });
-    $("mineList").querySelectorAll("[data-restore]").forEach(function (b) {
-      b.onclick = function () {
-        b.disabled = true; manageMsg("Restoring…", false);
-        api("restore_existing", { id: b.dataset.restore, listing_id: b.dataset.restore }).then(function () { manageMsg("Restored to the site.", false); loadMine(); })
-          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not restore.", true); });
-      };
-    });
   }
 
   function loadMine() {
     if (!token) {
-      $("mineList").innerHTML = '<p class="sub"><b>Your private key did not come through that tap.</b> Paste your full private link here once and the Delete / Remove buttons will appear — no password typing.</p>' +
+      $("mineList").innerHTML = '<p class="sub"><b>Your private key did not come through that tap.</b> Paste your full private link here once and the Mark sold / Delete buttons will appear — no password typing.</p>' +
         '<input id="pasteLink" placeholder="Paste your private owner link" autocomplete="off" style="margin-bottom:10px">' +
-        '<button type="button" class="save" id="useLink" style="margin-bottom:16px">Use my private link</button>' +
-        ["Vehicles", "RVs", "Stages", "Auction"].map(function (tabName) {
-          var category = core.TAB_TO_CATEGORY[tabName];
-          return '<div class="group"><h3>' + tabName + "</h3>" +
-            core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; })
-              .map(function (l) { return existingRow(l, [], true); }).join("") + "</div>";
-        }).join("");
+        '<button type="button" class="save" id="useLink" style="margin-bottom:16px">Use my private link</button>';
       $("useLink").onclick = function () {
         var t = extractToken($("pasteLink").value);
         if (!t) { showMsg("That paste did not contain your private key. Paste the full private link.", true); return; }
-        saveToken(t); showMsg("Private link accepted. Delete / Remove buttons are on.", false); loadMine();
+        saveToken(t); showMsg("Private link accepted. Mark sold / Delete buttons are on.", false); loadMine();
       };
       return;
     }
     api("list").then(function (j) {
-      var hiddenIds = (j.hidden || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean);
-      var soldIds = (j.sold || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean);
-      try { localStorage.setItem("classics_manage_cache", JSON.stringify({ listings: j.listings || [], hidden: hiddenIds, sold: soldIds })); } catch (err) {}
-      renderManage(j.listings || [], hiddenIds, soldIds);
+      try { localStorage.setItem("classics_manage_cache", JSON.stringify({ listings: j.listings || [] })); } catch (err) {}
+      renderManage(j.listings || []);
     }).catch(function (e) {
       var cache = null;
       try { cache = JSON.parse(localStorage.getItem("classics_manage_cache") || "null"); } catch (err) {}
-      renderManage(cache && cache.listings ? cache.listings : [], cache && cache.hidden ? cache.hidden : [], cache && cache.sold ? cache.sold : []);
-      manageMsg((e.message || "Could not load listings.") + " Showing your listings below — tap Manage listings again in a bit to refresh.", true);
+      renderManage(cache && cache.listings ? cache.listings : []);
+      manageMsg((e.message || "Could not load cars.") + " Showing your cars below — tap Manage cars again in a bit to refresh.", true);
     });
   }
 

@@ -113,4 +113,27 @@ check("accessibility basics: lang, one h1, img alt, keyboard gallery, focus styl
   assert.ok(!index.includes(".top nav{display:none}"), "mobile nav must stay visible");
 });
 
+
+check("owner page is Cars only, Muscle Classics TX branded, token fragment kept", () => {
+  const s = read("owner.html");
+  assert.ok(s.includes("Muscle Classics <span>TX</span>"));
+  assert.ok(s.includes('data-tab="Cars"'));
+  assert.ok(!/data-tab="(RVs|Stages|Auction|Vehicles)"/.test(s), "no non-car tabs");
+  assert.ok(!/\bRVs\b|\bStages\b|\bAuction\b/.test(s), "no non-car grouping copy");
+  assert.ok(s.includes("extractToken(location.hash)"), "token fragment logic kept");
+  assert.ok(s.includes("core.muscleListings"), "manage filtered to post-cutoff cars");
+});
+
+check("homepage dynamic feed: scripts, mount, count hooks, cutoff filter", () => {
+  const s = read("index.html");
+  for (const f of ["classics-config.js", "classics-core.js", "classics-dynamic.js"]) {
+    assert.ok(s.includes(`src="${f}?v=`), f + " script");
+  }
+  assert.ok(s.includes('id="dynamic-listings"'));
+  assert.ok(s.includes("data-car-count") && s.includes("data-sold-count") && s.includes("data-car-count-short"));
+  const dyn = read("classics-dynamic.js");
+  assert.ok(dyn.includes("MUSCLE_DYNAMIC_CUTOFF") && dyn.includes("muscleListings") && dyn.includes("muscleCardHtml"));
+  assert.ok(read("classics-core.js").includes('MUSCLE_DYNAMIC_CUTOFF = "2026-12-31T02:32:00Z"'));
+});
+
 console.log(`\n${passed} site tests passed`);

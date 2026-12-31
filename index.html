@@ -84,7 +84,7 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 </div>
 <div class="hero-img"><img src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas"><div class="price-tag">$65,000</div></div></div>
 <div class="marquee"><div>$2,500 reserve deposit via Stripe ✦ Balance cash or wire — no financing ✦ Texas sellers only ✦ Buyers from any state ✦ Inspected &amp; title-verified ✦ Delivery free within 50 miles ✦&nbsp;</div><div>$2,500 reserve deposit via Stripe ✦ Balance cash or wire — no financing ✦ Texas sellers only ✦ Buyers from any state ✦ Inspected &amp; title-verified ✦ Delivery free within 50 miles ✦&nbsp;</div></div>
-<section id="belair"><div class="kicker">Featured · 4 cars listed · 1 sold · Sweeney, Texas</div><h2>1957 Chevrolet Bel Air</h2>
+<section id="belair"><div class="kicker">Featured · <span data-car-count>4 cars listed</span> · <span data-sold-count>1 sold</span> · Sweeney, Texas</div><h2>1957 Chevrolet Bel Air</h2>
 <div class="feature"><div>
 <div class="gallery-wrap"><img class="gallery-main" src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="price-tag">$65,000</div></div>
 <div class="thumbs two">
@@ -142,6 +142,7 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <a class="btn alt" href="payment.html">Payment options</a></div>
 <p style="margin-top:18px">Call <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>
 </div></div></section>
+<div id="dynamic-listings"></div>
 <section id="chevy3100" style="padding-top:0"><div class="kicker">Sold · Belton, Texas</div><h2>1953 Chevrolet 3100</h2>
 <div class="feature"><div>
 <div class="gallery-wrap"><img class="gallery-main" src="img/chevy3100-1.jpg" alt="1953 Chevrolet 3100 in Belton, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="sold-banner">SOLD</div><div class="price-tag">$33,000</div></div>
@@ -168,7 +169,7 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <a class="btn" href="sell.html">Sell With Us →</a></div>
 <footer><div><div class="logo">MUSCLE<span>CLASSICS</span> TX</div><p>Established 2019. Texas classic &amp; muscle car consignment.</p><p>A TapeBridge LLC family company</p><p><b>Muscle Classics TX is not affiliated with Tape Bridge Classics.</b></p></div>
 <div><p><a href="tel:+13466752833">(346) 675-2833</a></p><p><a href="mailto:sales@muscleclassicstx.com">sales@muscleclassicstx.com</a></p></div>
-<div><p>© 2026 Muscle Classics TX</p><p><a href="#belair">The Cars — 4 listed</a></p><p><a href="buying.html">How Buying Works</a></p><p><a href="payment.html">Payment</a></p><p><a href="about.html">About</a></p><p><a href="sell.html">Sell With Us</a></p></div>
+<div><p>© 2026 Muscle Classics TX</p><p><a href="#belair">The Cars — <span data-car-count-short>4 listed</span></a></p><p><a href="buying.html">How Buying Works</a></p><p><a href="payment.html">Payment</a></p><p><a href="about.html">About</a></p><p><a href="sell.html">Sell With Us</a></p></div>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vehicle photo viewer"><button id="lbClose" aria-label="Close photo viewer" onclick="closeLb()">✕</button><img id="lbImg" alt=""></div>
 <script>
@@ -180,4 +181,8 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Escape')closeLb();
  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('img[tabindex]')){e.preventDefault();e.target.click()}
 });
-</script></body></html>
+</script>
+<script src="classics-config.js?v=20261231owner"></script>
+<script src="classics-core.js?v=20261231owner"></script>
+<script src="classics-dynamic.js?v=20261231owner"></script>
+</body></html>
