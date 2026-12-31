@@ -222,10 +222,14 @@
   var TITLE_OVERRIDES = {
     "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28"
   };
+  // DW Dec 31 2026: vehicle location correction (backend has no edit).
+  var LOCATION_OVERRIDES = {
+    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "Robstown, Texas" // 1970 Camaro Z28
+  };
   // DW Dec 30 2026: description supplied after posting (backend has no edit).
   var DETAIL_OVERRIDES = {
     "885a4840-c8a1-410b-ba67-593ae53ca903": "Classic '73 Camaro finished in metallic brown with a contrasting cream vinyl top and matching tan/cream interior. Features a cowl-induction hood, split-bumper front grille, chrome Cragar-style wheels, and a clean Chevy orange V8 under the hood. Runs and looks sharp\u2014ready for a new home.",
-    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28 finished in silver with black racing stripes. Split-bumper front end, rear spoiler, and chrome wheels with raised-white-letter tires. Located in Brownsville, Texas."
+    "909b6e25-9ac5-43ba-ab31-db71201c8f98": "1970 Chevrolet Camaro Z28 finished in silver with black racing stripes. Split-bumper front end, rear spoiler, and chrome wheels with raised-white-letter tires. Located in Robstown, Texas."
   };
   // DW Dec 31 2026: 1970 Camaro Z28 reserved (backend has no reserved status).
   var RESERVED_IDS = ["909b6e25-9ac5-43ba-ab31-db71201c8f98"];
@@ -298,7 +302,8 @@
     var displayTitle = TITLE_OVERRIDES[l.id] || l.title || "";
     var title = escapeHtml(displayTitle);
     var price = formatPrice(l.price);
-    var location = escapeHtml(String(l.location || "").trim());
+    var displayLocation = LOCATION_OVERRIDES[l.id] || String(l.location || "").trim();
+    var location = escapeHtml(displayLocation);
     var detail = escapeHtml(cleanInspectionWording(String(DETAIL_OVERRIDES[l.id] || l.detail || "").trim()));
     var vin = VIN_OVERRIDES[l.id] || "";
     var yearMatch = String(l.title || "").match(/\b(19\d{2}|20\d{2})\b/);
@@ -313,7 +318,7 @@
     return '<article class="vehicle-card" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '"' +
       ' data-title="' + escapeHtml(String(displayTitle).toLowerCase()) + '"' +
       ' data-price="' + (Number(l.price) || 0) + '" data-year="' + year + '"' +
-      ' data-location="' + escapeHtml(String(l.location || "").toLowerCase()) + '"' +
+      ' data-location="' + escapeHtml(displayLocation.toLowerCase()) + '"' +
       ' data-status="' + (sold ? "sold" : reserved ? "reserved" : "available") + '">' +
       '<div class="vehicle-photo" data-photos=\'' + escapeHtml(JSON.stringify(photos)) + '\' data-photo-title="' + title +
       '" tabindex="0" role="button" aria-label="View photos of ' + title + '">' +

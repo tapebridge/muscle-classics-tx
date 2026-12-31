@@ -187,6 +187,7 @@ check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Mak
   assert.ok(z28.includes("124870N532974"), "Z28 VIN override");
   assert.ok(z28.includes("1970 Chevrolet Camaro Z28"), "Z28 title/description override");
   assert.ok(z28.includes("silver with black racing stripes"), "Z28 description override");
+  assert.ok(z28.includes("Robstown, Texas") && !z28.includes("Brownsville"), "Z28 location override Robstown");
   assert.ok(z28.includes('<div class="sold-banner reserved-banner">RESERVED</div>'), "Z28 RESERVED banner across photo");
   assert.ok(!z28.includes(">Make Offer</a>") && !z28.includes(">Reserve</a>") && !z28.includes("buy.stripe.com"), "Z28 reserved: no Reserve/Make Offer buttons");
   assert.ok(z28.includes('data-status="reserved"') && z28.includes("<span>Status</span>Reserved"), "Z28 status Reserved");
