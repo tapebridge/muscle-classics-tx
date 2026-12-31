@@ -21,102 +21,149 @@
 <meta name="twitter:image" content="https://muscleclassicstx.com/img/belair57-1.jpg">
 <meta name="twitter:image:alt" content="1957 Chevrolet Bel Air listed in Sweeney, Texas">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Muscle Classics TX","url":"https://muscleclassicstx.com/","email":"sales@muscleclassicstx.com","telephone":"+1-346-675-2833","description":"Classic and muscle car consignment in Texas. Delivery free within 50 miles."}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#020b1d;--navy:#041a3d;--navy2:#062a5e;--blue:#0b7de0;--sky:#35b6ff;--ice:#eaf5ff;--mut:#9db8d6;--line:rgba(120,190,255,.22)}
 *{box-sizing:border-box;margin:0}
-body{font-family:Archivo,Arial,Helvetica,sans-serif;color:#1c2733;background:#eef1f5}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,Arial,Helvetica,sans-serif;color:#eef6ff;background:var(--ink);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-/* utility bar */
-.utility{background:#041c3f;color:#cfeaff;font-size:13px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+::selection{background:var(--sky);color:#02122e}
+/* utility */
+.utility{background:#010612;color:#8fb8dd;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .utility .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .utility b{color:#fff}
-/* dealer header */
-header.dealer{background:#fff;border-bottom:1px solid #d7dee8;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px rgba(6,42,94,.08)}
-.dealer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0 12px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:800;letter-spacing:-.02em;color:#062a5e;line-height:1}
-.logo span{color:#0b7de0}
-.logo-sub{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-top:4px}
+/* header */
+header.dealer{position:sticky;top:0;z-index:40;background:rgba(2,11,29,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.dealer-row{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 0;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed","Arial Narrow",Archivo,sans-serif;font-size:38px;font-weight:800;letter-spacing:.02em;line-height:.9;color:#fff;text-transform:uppercase}
+.logo span{color:var(--sky)}
+.logo-sub{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:5px}
 .dealer-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dealer-phone{text-align:right}
-.dealer-phone small{display:block;color:#64748b;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.dealer-phone a{font-size:24px;font-weight:800;color:#062a5e}
-.btn-call{background:#0b7de0;color:#fff;font-weight:700;padding:12px 22px;border-radius:6px}
-.btn-text{background:#fff;color:#062a5e;font-weight:700;padding:11px 22px;border-radius:6px;border:2px solid #062a5e}
-nav.dealer-nav{background:#062a5e}
-nav.dealer-nav .wrap{display:flex;gap:4px;flex-wrap:wrap}
-nav.dealer-nav a{color:#fff;font-weight:600;font-size:15px;padding:13px 18px}
-nav.dealer-nav a:hover,nav.dealer-nav a.active{background:#0b7de0}
-/* dealer banner */
-.banner{background:linear-gradient(100deg,#062a5e 55%,#0b4f8f);color:#fff}
-.banner .wrap{padding-top:34px;padding-bottom:34px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
-.banner h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.01em}
-.banner p{color:#cfeaff;margin-top:8px;font-size:16px;line-height:1.55;max-width:640px}
-.banner-facts{display:flex;gap:12px;flex-wrap:wrap}
-.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:14px 18px;text-align:center;min-width:130px}
-.fact b{display:block;font-size:20px}
-.fact span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#cfeaff}
-/* search / filter bar */
-.searchbar{background:#fff;border-bottom:1px solid #d7dee8;box-shadow:0 2px 8px rgba(6,42,94,.06)}
-.searchbar .wrap{padding-top:18px;padding-bottom:18px}
-.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
-.field label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:6px}
-.field input,.field select{width:100%;padding:12px 14px;border:1px solid #b9c6d6;border-radius:6px;font:inherit;font-size:15px;background:#fff;color:#1c2733}
-.results-line{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:26px 0 16px;flex-wrap:wrap}
-.results-line h2{font-size:26px;color:#062a5e}
-.results-line p{color:#64748b;font-weight:600}
-/* inventory grid */
-.inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:44px}
+.dealer-phone small{display:block;color:var(--mut);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.14em}
+.dealer-phone a{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;font-weight:800;color:#fff;line-height:1}
+.btn-call{background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-weight:800;padding:14px 26px;border-radius:4px;transform:skewX(-8deg);box-shadow:0 10px 30px rgba(11,125,224,.45)}
+.btn-text{background:transparent;color:#fff;font-weight:800;padding:13px 24px;border-radius:4px;border:1px solid rgba(255,255,255,.5);transform:skewX(-8deg)}
+.btn-call:hover,.btn-text:hover{filter:brightness(1.15)}
+nav.dealer-nav{border-top:1px solid var(--line)}
+nav.dealer-nav .wrap{display:flex;gap:6px;flex-wrap:wrap}
+nav.dealer-nav a{color:#cfe6ff;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 16px;position:relative}
+nav.dealer-nav a::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;background:var(--sky);transform:scaleX(0);transition:transform .25s}
+nav.dealer-nav a:hover::after,nav.dealer-nav a.active::after{transform:scaleX(1)}
+nav.dealer-nav a.active{color:#fff}
+/* cinematic hero */
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 58%;animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,11,29,.96) 0%,rgba(2,11,29,.78) 38%,rgba(2,11,29,.18) 68%,rgba(2,11,29,.35) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 34%),linear-gradient(180deg,rgba(2,11,29,.55),transparent 30%)}
+.hero::after{content:"EST. 2019 — TEXAS";position:absolute;right:-8px;top:46%;transform:rotate(90deg);transform-origin:right center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:.5em;font-size:13px;color:rgba(255,255,255,.65)}
+.hero-inner{width:100%;padding:110px 0 0}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--sky)}
+.eyebrow::before{content:"";width:52px;height:3px;background:var(--sky)}
+.hero h1{font-family:"Barlow Condensed","Arial Narrow",Archivo,sans-serif;font-size:clamp(64px,10.5vw,148px);line-height:.86;font-weight:800;text-transform:uppercase;letter-spacing:.005em;margin:18px 0 20px;text-shadow:0 18px 60px rgba(0,0,0,.55)}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
+.hero h1 .blue{color:var(--sky);-webkit-text-stroke:0}
+.hero-lede{max-width:560px;font-size:18px;line-height:1.65;color:#d7e9fb}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 54px}
+.cta-primary{background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:18px 34px;border-radius:4px;transform:skewX(-8deg);box-shadow:0 16px 40px rgba(11,125,224,.5)}
+.cta-ghost{border:1px solid rgba(255,255,255,.65);color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:17px 32px;border-radius:4px;transform:skewX(-8deg);background:rgba(2,11,29,.35);backdrop-filter:blur(6px)}
+.cta-primary:hover,.cta-ghost:hover{filter:brightness(1.18)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(4,26,61,.72),rgba(2,11,29,.92));backdrop-filter:blur(10px)}
+.hero-stats>div{padding:22px 26px;border-right:1px solid var(--line)}
+.hero-stats>div:last-child{border-right:0}
+.hero-stats b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:34px;line-height:1;color:#fff;text-transform:uppercase}
+.hero-stats span{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.reveal.d1{animation-delay:.12s}.reveal.d2{animation-delay:.24s}.reveal.d3{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* marquee */
+.marquee{overflow:hidden;background:var(--blue);transform:rotate(-1deg) scale(1.02);margin:34px 0 8px;box-shadow:0 18px 50px rgba(11,125,224,.35)}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:scroll 26s linear infinite;padding:12px 0}
+.marquee-track span{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 26px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* search */
+.searchbar{padding:56px 0 8px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.section-head .eyebrow{margin-bottom:12px}
+.section-head h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(44px,6vw,76px);line-height:.9;text-transform:uppercase;font-weight:800}
+.section-head p{color:var(--mut);max-width:420px;line-height:1.65}
+.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;background:linear-gradient(160deg,rgba(11,60,120,.55),rgba(4,26,61,.85));border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.field label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);margin-bottom:8px}
+.field input,.field select{width:100%;padding:14px 16px;border:1px solid rgba(120,190,255,.35);border-radius:8px;font:inherit;font-size:15px;background:rgba(2,11,29,.75);color:#fff}
+.field input::placeholder{color:#7d9cc0}
+.results-line{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:34px 0 20px;flex-wrap:wrap}
+.results-line h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.04em}
+.results-line p{color:var(--sky);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+/* inventory showcase */
+.inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:70px}
 #dynamic-listings{display:contents}
-.vehicle-card{background:#fff;border:1px solid #d7dee8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(6,42,94,.07)}
-.vehicle-card:hover{box-shadow:0 8px 24px rgba(6,42,94,.14)}
-.vehicle-photo{position:relative;cursor:pointer;background:#dbe4ef}
-.vehicle-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.photo-count{position:absolute;left:10px;bottom:10px;background:rgba(4,28,63,.82);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
-.sold-banner{position:absolute;top:42%;left:-12%;width:124%;background:#c8102e;color:#fff;font-weight:800;font-size:34px;letter-spacing:6px;text-align:center;padding:8px 0;transform:rotate(-14deg);pointer-events:none}
-.vehicle-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.vehicle-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.vehicle-top h2{font-size:19px;line-height:1.3;color:#062a5e}
-.vehicle-price{font-size:22px;font-weight:800;color:#0b7de0;white-space:nowrap}
-.vehicle-loc{color:#64748b;font-weight:600;font-size:14px}
-.vehicle-specs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #e6ecf3;border-bottom:1px solid #e6ecf3;padding:12px 0;font-size:13px;font-weight:600}
-.vehicle-specs span{display:block;color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
-.vehicle-desc{color:#475569;line-height:1.55;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.btn-reserve{background:#0b7de0;color:#fff;text-align:center;font-weight:700;padding:13px 10px;border-radius:6px;font-size:14px}
-.btn-offer{background:#fff;color:#062a5e;text-align:center;font-weight:700;padding:12px 10px;border-radius:6px;border:2px solid #062a5e;font-size:14px}
+.vehicle-card{position:relative;background:linear-gradient(170deg,#0a2c5c,#041a3d 62%);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 60px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.vehicle-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--sky),transparent 70%);z-index:3}
+.vehicle-card:hover{transform:translateY(-8px);border-color:rgba(53,182,255,.65);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(53,182,255,.25)}
+.vehicle-photo{position:relative;cursor:pointer;background:#0a2c5c;overflow:hidden}
+.vehicle-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.vehicle-card:hover .vehicle-photo img{transform:scale(1.07)}
+.vehicle-photo::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(0deg,rgba(2,11,29,.82),transparent);pointer-events:none}
+.photo-count{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(2,11,29,.78);border:1px solid var(--line);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.sold-banner{position:absolute;top:42%;left:-12%;width:124%;z-index:2;background:#c8102e;color:#fff;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:40px;letter-spacing:10px;text-align:center;padding:6px 0;transform:rotate(-14deg);pointer-events:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.vehicle-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.vehicle-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.vehicle-top h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:29px;line-height:1;text-transform:uppercase;font-weight:800}
+.vehicle-price{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;font-weight:800;color:var(--sky);white-space:nowrap;line-height:1}
+.vehicle-loc{color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.vehicle-loc::before{content:"◆ ";color:var(--sky);font-size:9px;vertical-align:2px}
+.vehicle-specs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.vehicle-specs span{display:block;color:#6f93bb;font-size:10px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:3px}
+.vehicle-desc{color:#bcd6f2;line-height:1.65;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:6px}
+.btn-reserve{background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:15px 10px;border-radius:6px;font-size:13px;box-shadow:0 12px 30px rgba(11,125,224,.4)}
+.btn-offer{background:transparent;color:#fff;text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:14px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.55);font-size:13px}
+.btn-reserve:hover,.btn-offer:hover{filter:brightness(1.18)}
 .card-contact{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card-contact a{text-align:center;background:#eef4fb;color:#062a5e;font-weight:700;padding:11px 6px;border-radius:6px;font-size:14px}
-.no-results{display:none;background:#fff;border:1px solid #d7dee8;border-radius:10px;padding:36px;text-align:center;color:#475569;margin-bottom:44px}
-/* dealer info strip */
-.dealer-info{background:#fff;border-top:1px solid #d7dee8}
-.dealer-info .wrap{padding-top:36px;padding-bottom:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.dealer-info h3{color:#062a5e;margin-bottom:10px;font-size:18px}
-.dealer-info p{color:#475569;line-height:1.65;font-size:15px}
-.dealer-info a{color:#0b7de0;font-weight:700}
-.sell-strip{background:#062a5e;color:#fff}
-.sell-strip .wrap{padding-top:34px;padding-bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.sell-strip h2{font-size:26px}
-.sell-strip p{color:#cfeaff;margin-top:6px}
-.sell-strip a{background:#fff;color:#062a5e;font-weight:800;padding:14px 28px;border-radius:6px}
-footer{background:#041c3f;color:#cfeaff}
-footer .wrap{padding-top:40px;padding-bottom:40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;line-height:1.9;font-size:14px}
-footer .logo{color:#fff;font-size:24px}
-footer h4{color:#fff;margin-bottom:8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
-footer a:hover{color:#fff;text-decoration:underline}
-.copyright{border-top:1px solid rgba(255,255,255,.15)}
-.copyright .wrap{padding-top:16px;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
-/* lightbox */
-.lb{position:fixed;inset:0;background:rgba(3,20,45,.95);display:none;align-items:center;justify-content:center;z-index:50}
-.lb img{max-width:92vw;max-height:86vh;border-radius:8px}
-.lb button{position:absolute;background:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer;color:#062a5e}
-#lbClose{top:20px;right:24px}
-#lbPrev{left:20px;top:50%}
-#lbNext{right:20px;top:50%}
-.lb-caption{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:600}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #0b7de0;outline-offset:2px}
-@media(max-width:1020px){.inventory{grid-template-columns:repeat(2,1fr)}.search-grid{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.inventory{grid-template-columns:1fr}.dealer-info .wrap{grid-template-columns:1fr}.dealer-phone{text-align:left}.logo{font-size:24px}nav.dealer-nav a{padding:11px 12px;font-size:14px}}
+.card-contact a{text-align:center;background:rgba(53,182,255,.1);border:1px solid var(--line);color:#d7e9fb;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px 6px;border-radius:6px;font-size:12px}
+.card-contact a:hover{background:rgba(53,182,255,.22);color:#fff}
+.no-results{display:none;background:rgba(4,26,61,.8);border:1px solid var(--line);border-radius:16px;padding:44px;text-align:center;color:#bcd6f2;margin-bottom:70px;line-height:1.7}
+/* trust / dealer info */
+.dealer-info{position:relative;padding:90px 0;background:linear-gradient(180deg,var(--ink),#041a3d 45%,var(--ink));border-top:1px solid var(--line)}
+.dealer-info .section-head{margin-bottom:40px}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.trust-card{background:linear-gradient(165deg,rgba(11,60,120,.5),rgba(4,26,61,.9));border:1px solid var(--line);border-radius:18px;padding:34px;transition:transform .35s,border-color .35s}
+.trust-card:hover{transform:translateY(-6px);border-color:rgba(53,182,255,.6)}
+.trust-num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:58px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--sky)}
+.dealer-info h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;text-transform:uppercase;margin:16px 0 10px}
+.dealer-info p{color:#bcd6f2;line-height:1.7;font-size:15px}
+.dealer-info a{color:var(--sky);font-weight:800}
+.big-cta{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;filter:saturate(1.1)}
+.big-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,11,29,.95),rgba(4,26,61,.72) 55%,rgba(4,26,61,.25));z-index:1}
+.big-cta .wrap{position:relative;z-index:2;padding-top:96px;padding-bottom:96px}
+.big-cta h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(52px,8vw,104px);line-height:.88;text-transform:uppercase;font-weight:800;max-width:760px}
+.big-cta h2 em{font-style:normal;color:var(--sky)}
+.big-cta p{color:#d7e9fb;font-size:17px;line-height:1.65;max-width:520px;margin:20px 0 32px}
+.sell-strip{background:linear-gradient(100deg,#062a5e,#0b4f8f)}
+.sell-strip .wrap{padding-top:44px;padding-bottom:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sell-strip h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:44px;text-transform:uppercase;line-height:.95}
+.sell-strip p{color:#cfeaff;margin-top:8px}
+.sell-strip a{background:#fff;color:#062a5e;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:17px 34px;border-radius:4px;transform:skewX(-8deg)}
+footer{background:#010612;border-top:1px solid var(--line);color:#9db8d6}
+footer .wrap{padding-top:64px;padding-bottom:48px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;line-height:1.9;font-size:14px}
+footer .logo{font-size:34px}
+footer h4{color:#fff;margin-bottom:10px;font-size:12px;text-transform:uppercase;letter-spacing:.22em}
+footer a:hover{color:var(--sky)}
+.copyright{border-top:1px solid var(--line)}
+.copyright .wrap{padding-top:18px;padding-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(1,6,18,.96);display:none;align-items:center;justify-content:center;z-index:60}
+.lb img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+.lb button{position:absolute;background:#fff;border:0;border-radius:999px;width:50px;height:50px;font-size:22px;cursor:pointer;color:#062a5e;z-index:2}
+#lbClose{top:20px;right:24px}#lbPrev{left:20px;top:50%}#lbNext{right:20px;top:50%}
+.lb-caption{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1020px){.inventory{grid-template-columns:repeat(2,1fr)}.search-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats>div{border-bottom:1px solid var(--line)}}
+@media(max-width:640px){.wrap{padding:0 16px}.inventory{grid-template-columns:1fr}.dealer-phone{text-align:left}.logo{font-size:30px}nav.dealer-nav a{padding:11px 10px;font-size:11px}.hero{min-height:92vh}.hero-inner{padding-top:76px}.hero h1{font-size:clamp(58px,17vw,84px)}.hero::after{display:none}.hero-stats>div{padding:16px}.hero-stats b{font-size:26px}.search-grid{grid-template-columns:1fr}.dealer-row{padding:12px 0}.dealer-phone a{font-size:26px}}
 </style></head><body>
 <div class="utility"><div class="wrap">
 <span><span data-ticker-date>Thursday, December 31, 2026</span> &middot; <b>168 happy customers that we&rsquo;ve served</b></span>
@@ -125,7 +172,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 <script>(function(){function d(){try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());}catch(e){return new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}}function u(){var s=d();document.querySelectorAll('[data-ticker-date]').forEach(function(el){el.textContent=s;});}u();setInterval(u,60000);})();</script>
 <header class="dealer">
 <div class="wrap"><div class="dealer-row">
-<div><a class="logo" href="/">MUSCLE<span>CLASSICS</span> TX</a>
+<div><a class="logo" href="/">Muscle<span>Classics</span> TX</a>
 <div class="logo-sub">A TapeBridge LLC family company</div></div>
 <div class="dealer-contact">
 <div class="dealer-phone"><small>Available 24/7 — call or text anytime</small><a href="tel:+13466752833">(346) 675-2833</a></div>
@@ -136,15 +183,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 <a href="#inventory" class="active">Inventory</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a><a href="sell.html">Sell With Us</a><a href="about.html">About</a>
 </div></nav>
 </header>
-<div class="banner"><div class="wrap">
-<div><h1>Texas Classic &amp; Muscle Car Inventory</h1>
-<p>Inspected before listing, titles verified, delivery free within 50 miles. Buyers from any state — call or text us 24/7 about any vehicle below.</p></div>
-<div class="banner-facts">
-<div class="fact"><b data-car-count>4 cars listed</b><span>Current Inventory</span></div>
-<div class="fact"><b>Since 2019</b><span>Established</span></div>
-<div class="fact"><b>24/7</b><span>Call or Text</span></div>
-</div></div></div>
+<section class="hero">
+<div class="hero-media"><img src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas"></div>
+<div class="wrap hero-inner">
+<div class="eyebrow reveal">Muscle Classics TX &middot; Established 2019</div>
+<h1 class="reveal d1">Texas <em>Muscle</em><br>&amp; <span class="blue">Classic</span> Cars</h1>
+<p class="hero-lede reveal d2">Inspected before listing, titles verified, delivery free within 50 miles. Buyers from any state — call or text us 24/7 about any vehicle below.</p>
+<div class="hero-ctas reveal d3"><a class="cta-primary" href="#inventory">Browse Inventory</a><a class="cta-ghost" href="tel:+13466752833">Call (346) 675-2833</a></div>
+<div class="hero-stats">
+<div><b data-car-count>4 cars listed</b><span>Current Inventory</span></div>
+<div><b>168</b><span>Happy Customers Served</span></div>
+<div><b>Since 2019</b><span>Established in Texas</span></div>
+<div><b>24/7</b><span>Call or Text Anytime</span></div>
+</div>
+</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Inspected Before Listing</span><span>&#9670;</span><span>Titles Verified</span><span>&#9670;</span><span>Free Delivery Within 50 Miles</span><span>&#9670;</span><span>Buyers From Any State</span><span>&#9670;</span><span>Call or Text 24/7</span><span>&#9670;</span>
+<span>Inspected Before Listing</span><span>&#9670;</span><span>Titles Verified</span><span>&#9670;</span><span>Free Delivery Within 50 Miles</span><span>&#9670;</span><span>Buyers From Any State</span><span>&#9670;</span><span>Call or Text 24/7</span><span>&#9670;</span>
+</div></div>
 <div class="searchbar" id="inventory"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">The Showroom</div><h2>Current<br>Inventory</h2></div>
+<p>Every vehicle below is inspected before listing with titles verified. Tap a photo to see it up close, then reserve it or make an offer.</p></div>
 <div class="search-grid">
 <div class="field"><label for="q">Search inventory</label><input id="q" type="search" placeholder="Search by year, make, model, or city"></div>
 <div class="field"><label for="statusFilter">Availability</label><select id="statusFilter"><option value="">All vehicles</option><option value="available">Available</option><option value="sold">Sold</option></select></div>
@@ -152,7 +212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="field"><label for="sortBy">Sort by</label><select id="sortBy"><option value="">Default order</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="year-desc">Year: Newest First</option><option value="year-asc">Year: Oldest First</option></select></div>
 </div></div></div>
 <main class="wrap">
-<div class="results-line"><h2>Current Inventory</h2><p id="resultsCount" aria-live="polite"></p></div>
+<div class="results-line"><h2>On The Floor Now</h2><p id="resultsCount" aria-live="polite"></p></div>
 <div class="inventory" id="inventoryGrid">
 <article class="vehicle-card" id="belair" data-title="1957 chevrolet bel air" data-price="65000" data-year="1957" data-location="sweeney, texas" data-status="available">
 <div class="vehicle-photo" data-photos='["img/belair57-1.jpg", "img/belair57-2.jpg"]' data-photo-title="1957 Chevrolet Bel Air" tabindex="0" role="button" aria-label="View photos of 1957 Chevrolet Bel Air">
@@ -211,17 +271,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 <div class="no-results" id="noResults"><h2>No vehicles match your search</h2><p>Try a different search, or call or text us at <a href="tel:+13466752833"><b>(346) 675-2833</b></a> — new cars arrive often.</p></div>
 </main>
 <section class="dealer-info"><div class="wrap">
-<div><h3>Why Buy From Muscle Classics TX</h3><p>Every vehicle is inspected before listing and titles are verified. You deal with Muscle Classics TX, not the owner, from first call to delivery.</p></div>
-<div><h3>Delivery</h3><p>Free delivery within 50 miles, quoted beyond. Buyers from any state are welcome.</p><p><a href="buying.html">How buying works &rarr;</a></p></div>
-<div><h3>Contact the Dealership</h3><p>Available 24/7 — call or text anytime:<br><a href="tel:+13466752833">(346) 675-2833</a><br><a href="mailto:sales@muscleclassicstx.com">sales@muscleclassicstx.com</a></p></div>
+<div class="section-head"><div><div class="eyebrow">Why Muscle Classics TX</div><h2>Built On<br>Trust</h2></div>
+<p>A Texas dealership for classic and muscle cars since 2019 — and a TapeBridge LLC family company.</p></div>
+<div class="trust-grid">
+<div class="trust-card"><div class="trust-num">01</div><h3>Inspected &amp; Verified</h3><p>Every vehicle is inspected before listing and titles are verified. You deal with Muscle Classics TX, not the owner, from first call to delivery.</p></div>
+<div class="trust-card"><div class="trust-num">02</div><h3>Delivery To You</h3><p>Free delivery within 50 miles, quoted beyond. Buyers from any state are welcome.</p><p><a href="buying.html">How buying works &rarr;</a></p></div>
+<div class="trust-card"><div class="trust-num">03</div><h3>Talk To A Person</h3><p>Available 24/7 — call or text anytime:<br><a href="tel:+13466752833">(346) 675-2833</a><br><a href="mailto:sales@muscleclassicstx.com">sales@muscleclassicstx.com</a></p></div>
+</div>
 </div></section>
+<section class="big-cta">
+<img src="img/camaro72-1.jpg" alt="1972 Chevrolet Camaro Z28 in Nacogdoches, Texas" loading="lazy">
+<div class="wrap">
+<div class="eyebrow">Your Next Car Is Here</div>
+<h2>See One You <em>Love?</em></h2>
+<p>Reserve it before somebody else does, or make an offer — either way, you are one tap from the driver&rsquo;s seat. Questions first? Call or text us 24/7.</p>
+<div class="hero-ctas" style="margin:0"><a class="cta-primary" href="#inventory">Browse Inventory</a><a class="cta-ghost" href="sms:+13466752833">Text Us</a></div>
+</div>
+</section>
 <div class="sell-strip"><div class="wrap">
 <div><h2>Got a classic to sell?</h2><p>Texas sellers — most vehicles sell within 48 hours.</p></div>
 <a href="sell.html">Sell With Us</a>
 </div></div>
 <footer>
 <div class="wrap">
-<div><div class="logo">MUSCLE<span>CLASSICS</span> TX</div>
+<div><div class="logo">Muscle<span>Classics</span> TX</div>
 <p>Established 2019. Texas classic &amp; muscle car consignment.</p>
 <p>A TapeBridge LLC family company</p></div>
 <div><h4>Inventory</h4><p><a href="#inventory">Current Inventory — <span data-car-count-short>4 listed</span></a></p><p><a href="buying.html">How Buying Works</a></p><p><a href="payment.html">Payment</a></p></div>
@@ -291,6 +364,6 @@ document.addEventListener('keydown',function(e){
 })();
 </script>
 <script src="classics-config.js?v=20261231owner"></script>
-<script src="classics-core.js?v=20261231z28"></script>
-<script src="classics-dynamic.js?v=20261231dealer2"></script>
+<script src="classics-core.js?v=20261231custom"></script>
+<script src="classics-dynamic.js?v=20261231custom"></script>
 </body></html>

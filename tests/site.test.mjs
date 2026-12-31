@@ -172,4 +172,14 @@ check("homepage dynamic feed: scripts, mount, count hooks, cutoff filter", () =>
   assert.ok(read("classics-core.js").includes('MUSCLE_DYNAMIC_CUTOFF = "2026-12-31T02:32:00Z"'));
 });
 
+
+check("homepage custom cinematic design, rules intact (DW Dec 31)", () => {
+  const s = read("index.html");
+  assert.ok(s.includes('class="hero"') && s.includes("hero-media") && s.includes("img/belair57-1.jpg"), "cinematic Bel Air hero");
+  assert.ok(s.includes("Barlow Condensed"), "custom condensed typography");
+  assert.ok(s.includes("hero-stats") && s.includes("marquee-track") && s.includes("trust-grid") && s.includes("big-cta"), "stats/marquee/trust/CTA sections");
+  assert.ok(s.includes("168") && s.includes("Established 2019") && s.includes("A TapeBridge LLC family company"), "dealer info kept");
+  assert.ok(!/escrow|\$2,500|\bcash\b|\bwire\b|financing/i.test(s) && !s.includes("Stripe"), "no escrow/amount/processor-name/cash/wire/financing on homepage");
+});
+
 console.log(`\n${passed} site tests passed`);
