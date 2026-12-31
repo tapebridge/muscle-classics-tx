@@ -169,12 +169,15 @@ check("muscleCardHtml matches homepage listing style: price tag, gallery, Make O
   assert.ok(html.includes('class="gallery-main"') && html.includes("data-gallery-main"));
   assert.ok(html.includes("data-thumb"));
   assert.ok(html.includes(">Make Offer</a>"));
+  assert.ok(html.includes("Reserve — $2,500 Deposit") && html.includes("https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w"), "generic Muscle reserve on owner-posted car");
+  const c10 = core.muscleCardHtml({ id: "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca", title: "1986 Chevrolet C10", price: 6500, status: "live", photos: ["https://x.co/a.jpg"] });
+  assert.ok(c10.includes("https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v"), "C10 per-listing reserve link");
   assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
   assert.ok(html.includes("Inspected by Muscle Classics TX"));
   assert.ok(html.includes("$2,500 reserve deposit via Stripe"));
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
-  assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer"));
+  assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer") && !sold.includes("buy.stripe.com"));
 });
 
 console.log(`\n${passed} tests passed`);

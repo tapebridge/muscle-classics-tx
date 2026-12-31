@@ -114,6 +114,9 @@
     "a2a40c36-4ef4-48a1-ba77-5188d13da13e": { url: "https://buy.stripe.com/fZubJ33Guh00e980GL3VC0j", amount: 500 },
     "generic-vehicle-rv": { url: "https://buy.stripe.com/bJe7sNel87pqe98blp3VC0k", amount: 500 },
     "generic-stage": { url: "https://buy.stripe.com/eVq3cxel8h00e987593VC0l", amount: 2500 },
+    // Muscle Classics TX owner-posted cars: $2,500 reserve (DW Dec 30 2026).
+    "89ee7dd8-282e-473e-b99c-ea0aee9fa7ca": { url: "https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v", amount: 2500 }, // 1986 Chevrolet C10
+    "generic-muscle-car": { url: "https://buy.stripe.com/aFa28t3Gu39ad54fBF3VC0w", amount: 2500 },
   };
   function depositFor(l) {
     if (!l || l.status === "sold") return null;
@@ -281,8 +284,10 @@
           return '<img src="' + escapeHtml(p) + '" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" data-thumb alt="' + title + " photo " + (i + 1) + '">';
         }).join("") + "</div>"
       : "";
+    var reserve = DEPOSIT_LINKS[l.id] || DEPOSIT_LINKS["generic-muscle-car"];
     var offer = sold ? "" :
-      '<div class="btns"><a class="btn" href="mailto:sales@muscleclassicstx.com?subject=' +
+      '<div class="btns"><a class="btn" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
+      '<a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=' +
       encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a>' +
       '<a class="btn alt" href="payment.html">Payment options</a></div>';
     return '<section style="padding-top:0" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
