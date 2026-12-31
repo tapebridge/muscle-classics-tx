@@ -158,14 +158,15 @@ check("Muscle feed: only Classic Cars after cutoff, counts on 4 listed / 1 sold 
   assert.equal(core.validateListing({ category: "RVs", title: "RV", price: 5000, photos: ["x"] }).ok, false);
 });
 
-check("muscleCardHtml matches homepage listing style: price tag, gallery, Make Offer", () => {
+check("muscleCardHtml matches homepage listing style: dealer-clean, gallery, Make Offer", () => {
   const html = core.muscleCardHtml({
     id: "abc", title: "1969 Chevrolet Camaro", price: 25000, location: "Houston, Texas",
     detail: "Clean title.", status: "live", category: "Classic Cars",
     created_at: "2027-01-01T00:00:00Z",
     photos: ["https://x.co/a.jpg", "https://x.co/b.jpg"],
   });
-  assert.ok(html.includes('<div class="price-tag">$25,000</div>'));
+  assert.ok(html.includes('<div class="price">$25,000</div>'), "price in card, dealer style");
+  assert.ok(!/just in|price-tag|class="kicker"/i.test(html), "no Just in badge/kicker/price sticker on dynamic listing");
   assert.ok(html.includes('class="gallery-main"') && html.includes("data-gallery-main"));
   assert.ok(html.includes("data-thumb"));
   assert.ok(html.includes(">Make Offer</a>"));
@@ -183,6 +184,7 @@ check("muscleCardHtml matches homepage listing style: price tag, gallery, Make O
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });
   assert.ok(sold.includes('<div class="sold-banner">SOLD</div>') && !sold.includes("Make Offer") && !sold.includes("buy.stripe.com"));
+  assert.ok(!/just in|class="kicker"|<p><b>SOLD/i.test(sold), "sold banner only, no sold kicker/paragraph");
 });
 
 console.log(`\n${passed} tests passed`);

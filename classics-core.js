@@ -277,8 +277,9 @@
   }
 
   // Homepage-style section for an owner-posted car: same markup/classes as
-  // the hardcoded listings (kicker, h2, feature, gallery-wrap + price-tag,
-  // thumbs, card, specs, Make Offer). Gallery/thumbs use data attributes
+  // the hardcoded listings (h2, feature, gallery-wrap, thumbs, card,
+  // Make Offer) — dealer-clean, no badges/kickers over listings.
+  // Gallery/thumbs use data attributes
   // wired by delegation in classics-dynamic.js — no inline user text.
   function muscleCardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
@@ -300,19 +301,17 @@
       '<div class="btns"><a class="btn" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
       '<a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=' +
       encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a></div>';
-    return '<section style="padding-top:0" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
-      '<div class="kicker">' + (sold ? "Sold" : "Just in") + (location ? " · " + location : "") + "</div>" +
+    return '<section class="listing" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
       "<h2>" + title + "</h2>" +
       '<div class="feature"><div>' +
       '<div class="gallery-wrap"><img class="gallery-main" src="' + escapeHtml(photos[0]) + '" alt="' + title +
       '" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" data-gallery-main>' +
       (sold ? '<div class="sold-banner">SOLD</div>' : "") +
-      '<div class="price-tag">' + price + "</div></div>" + thumbs +
+      "</div>" + thumbs +
       '</div><div class="card">' +
       (location ? '<div class="loc">' + location + "</div>" : "") +
       '<div class="price">' + price + "</div>" +
       "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
-      (sold ? "<p><b>SOLD.</b></p>" : "") +
       "<p>Escrow until delivery — seller paid same day.</p>" +
       offer +
       '<p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +

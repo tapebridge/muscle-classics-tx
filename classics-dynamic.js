@@ -26,9 +26,6 @@
     document.querySelectorAll("[data-car-count-short]").forEach(function (el) {
       el.textContent = counts.listed + " listed";
     });
-    document.querySelectorAll("[data-sold-count]").forEach(function (el) {
-      el.textContent = counts.sold + " sold";
-    });
   }
   window.__renderDynamicListings = renderDynamic;
 

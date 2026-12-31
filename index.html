@@ -37,16 +37,15 @@ h1 em{color:#0b7de0;font-style:normal}
 .btn.alt{background:#fff;color:#062a5e;border:3px solid #062a5e}
 .hero-img{position:relative;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-.price-tag{position:absolute;bottom:34px;left:16%;background:#38b6ff;color:#062a5e;font-family:"Archivo Black";font-size:34px;padding:14px 24px;transform:rotate(-3deg);box-shadow:8px 8px 0 #062a5e}
 .marquee{background:#0b7de0;color:#fff;font-family:"Archivo Black";text-transform:uppercase;padding:14px 0;white-space:nowrap;overflow:hidden;font-size:20px}
 .marquee div{display:inline-block;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
-section{padding:70px 5vw}h2{font-family:"Archivo Black";font-size:clamp(34px,5vw,58px);text-transform:uppercase;margin-bottom:10px}
-.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start;margin-top:30px}
-.gallery-wrap{position:relative;overflow:hidden;border-radius:24px}.sold-banner{position:absolute;top:42%;left:-12%;width:124%;background:#e1062c;color:#fff;font-family:"Archivo Black";font-size:64px;letter-spacing:8px;text-align:center;padding:14px 0;transform:rotate(-14deg);box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3;pointer-events:none}.gallery-wrap .price-tag{left:18px;bottom:18px;font-size:28px;padding:10px 18px;z-index:2;pointer-events:none}.gallery-main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:14px 14px 0 #bfe6ff;cursor:pointer}
+section{padding:48px 5vw}h2{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;margin-bottom:6px}.inventory-head{padding:56px 5vw 8px}.inventory-head h2{font-size:clamp(30px,4vw,44px)}.inventory-head p{color:#456;font-weight:600}.listing{border-top:1px solid #d7e3ef}
+.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start;margin-top:18px}
+.gallery-wrap{position:relative;overflow:hidden;border-radius:12px;border:1px solid #d7e3ef}.sold-banner{position:absolute;top:42%;left:-12%;width:124%;background:#e1062c;color:#fff;font-family:"Archivo Black";font-size:64px;letter-spacing:8px;text-align:center;padding:14px 0;transform:rotate(-14deg);box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3;pointer-events:none}.gallery-main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:pointer;display:block}
 .thumbs.two{grid-template-columns:repeat(2,1fr)}.thumbs.five{grid-template-columns:repeat(5,1fr)}.thumbs.five img{height:80px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;margin-top:14px}.thumbs img{width:100%;height:110px;object-fit:cover;border-radius:14px;cursor:pointer;border:3px solid transparent}.thumbs img:hover{border-color:#0b7de0}
-.card{background:#f2f9ff;border:3px solid #062a5e;border-radius:24px;padding:30px;box-shadow:10px 10px 0 #38b6ff}
-.card .price{font-family:"Archivo Black";font-size:52px;color:#0b7de0}.loc{font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;margin-top:14px}.thumbs img{width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;border:3px solid transparent}.thumbs img:hover{border-color:#0b7de0}
+.card{background:#fff;border:1px solid #d7e3ef;border-radius:12px;padding:28px;box-shadow:0 2px 10px rgba(6,42,94,.06)}
+.card .price{font-weight:800;font-size:38px;color:#062a5e;margin:4px 0 2px}.loc{font-weight:600;color:#567;letter-spacing:.02em}
 .card p{line-height:1.6;margin:16px 0;color:#224}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.spec{background:#fff;border-radius:12px;padding:12px;font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
@@ -82,11 +81,12 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <p class="sub">An affordable online consignment for classic cars. Inspected before listing, titles verified — and most vehicles sell within 48 hours.</p>
 <div class="btns"><a class="btn" href="#belair">See the cars ↓</a><a class="btn alt" href="sell.html">Sell your car</a></div>
 </div>
-<div class="hero-img"><img src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas"><div class="price-tag">$65,000</div></div></div>
+<div class="hero-img"><img src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas"></div></div>
 <div class="marquee"><div>Texas classic &amp; muscle cars ✦ Available 24/7 — call or text ✦ Buyers from any state ✦ Delivery free within 50 miles ✦&nbsp;</div><div>Texas classic &amp; muscle cars ✦ Available 24/7 — call or text ✦ Buyers from any state ✦ Delivery free within 50 miles ✦&nbsp;</div></div>
-<section id="belair"><div class="kicker">Featured · <span data-car-count>4 cars listed</span> · <span data-sold-count>1 sold</span> · Sweeney, Texas</div><h2>1957 Chevrolet Bel Air</h2>
+<div class="inventory-head" id="inventory"><h2>Current Inventory</h2><p><span data-car-count>4 cars listed</span> · Texas</p></div>
+<section id="belair" class="listing"><h2>1957 Chevrolet Bel Air</h2>
 <div class="feature"><div>
-<div class="gallery-wrap"><img class="gallery-main" src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="price-tag">$65,000</div></div>
+<div class="gallery-wrap"><img class="gallery-main" src="img/belair57-1.jpg" alt="1957 Chevrolet Bel Air in Sweeney, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"></div>
 <div class="thumbs two">
 <img src="img/belair57-1.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1957 Bel Air exterior">
 <img src="img/belair57-2.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1957 Bel Air engine">
@@ -98,9 +98,9 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=Offer%20-%201957%20Chevrolet%20Bel%20Air">Make Offer</a></div>
 <p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>
 </div></div></section>
-<section id="malibu" style="padding-top:0"><div class="kicker">Just in · Dallas, Texas</div><h2>1965 Chevrolet Malibu</h2>
+<section id="malibu" class="listing"><h2>1965 Chevrolet Malibu</h2>
 <div class="feature"><div>
-<div class="gallery-wrap"><img class="gallery-main" src="img/malibu65-1.jpg" alt="1965 Chevrolet Malibu in Dallas, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="price-tag">$31,000</div></div>
+<div class="gallery-wrap"><img class="gallery-main" src="img/malibu65-1.jpg" alt="1965 Chevrolet Malibu in Dallas, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"></div>
 <div class="thumbs five">
 <img src="img/malibu65-1.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1965 Malibu photo 1">
 <img src="img/malibu65-2.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1965 Malibu photo 2">
@@ -120,9 +120,9 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=Offer%20-%201965%20Chevrolet%20Malibu">Make Offer</a></div>
 <p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>
 </div></div></section>
-<section id="camaro" style="padding-top:0"><div class="kicker">Just in · Nacogdoches, Texas</div><h2>1972 Chevrolet Camaro Z28</h2>
+<section id="camaro" class="listing"><h2>1972 Chevrolet Camaro Z28</h2>
 <div class="feature"><div>
-<div class="gallery-wrap"><img class="gallery-main" src="img/camaro72-1.jpg" alt="1972 Chevrolet Camaro Z28 in Nacogdoches, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="price-tag">$38,000</div></div>
+<div class="gallery-wrap"><img class="gallery-main" src="img/camaro72-1.jpg" alt="1972 Chevrolet Camaro Z28 in Nacogdoches, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"></div>
 <div class="thumbs">
 <img src="img/camaro72-1.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1972 Camaro Z28 photo 1">
 <img src="img/camaro72-2.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1972 Camaro Z28 photo 2">
@@ -137,9 +137,9 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 <p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>
 </div></div></section>
 <div id="dynamic-listings"></div>
-<section id="chevy3100" style="padding-top:0"><div class="kicker">Sold · Belton, Texas</div><h2>1953 Chevrolet 3100</h2>
+<section id="chevy3100" class="listing"><h2>1953 Chevrolet 3100</h2>
 <div class="feature"><div>
-<div class="gallery-wrap"><img class="gallery-main" src="img/chevy3100-1.jpg" alt="1953 Chevrolet 3100 in Belton, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="sold-banner">SOLD</div><div class="price-tag">$33,000</div></div>
+<div class="gallery-wrap"><img class="gallery-main" src="img/chevy3100-1.jpg" alt="1953 Chevrolet 3100 in Belton, Texas" tabindex="0" role="button" aria-label="View larger photo" loading="lazy" onclick="openLb(this.src,this.alt)"><div class="sold-banner">SOLD</div></div>
 <div class="thumbs">
 <img src="img/chevy3100-1.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1953 Chevy 3100 photo 1">
 <img src="img/chevy3100-2.jpg" tabindex="0" role="button" aria-label="Show this photo" loading="lazy" onclick="swap(this)" alt="1953 Chevy 3100 photo 2">
@@ -148,7 +148,6 @@ a:focus-visible,button:focus-visible,img[tabindex]:focus-visible{outline:3px sol
 </div></div>
 <div class="card"><div class="loc">Belton, Texas</div><div class="price">$33,000</div>
 <p>1953 Chevrolet 3100 pickup in yellow with black grille and off-road tires. Located in Belton, Texas.</p>
-<p><b>SOLD.</b></p>
 <p>Escrow until delivery — seller paid same day.</p>
 <p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>
 </div></div></section>
@@ -177,6 +176,6 @@ document.addEventListener('keydown',function(e){
 });
 </script>
 <script src="classics-config.js?v=20261231owner"></script>
-<script src="classics-core.js?v=20261231trim2"></script>
-<script src="classics-dynamic.js?v=20261231owner"></script>
+<script src="classics-core.js?v=20261231dealer"></script>
+<script src="classics-dynamic.js?v=20261231dealer"></script>
 </body></html>

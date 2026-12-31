@@ -94,7 +94,10 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
     assert.ok(s.includes(city + ", Texas"), title + " city");
   }
   assert.equal((s.match(/<section id="(belair|malibu|camaro|chevy3100)"/g) || []).length, 4);
-  assert.ok(s.includes("4 cars listed") && s.includes("1 sold"));
+  assert.ok(s.includes("Current Inventory") && s.includes("4 cars listed"), "dealer inventory header with count");
+  assert.ok(!/just in/i.test(s) && !s.includes("Featured") && !s.includes("1 sold") && !s.includes("data-sold-count"), "no Just in / Featured / sold-count badges over listings");
+  assert.ok(!s.includes("price-tag"), "no tilted price stickers on photos");
+  assert.equal((s.match(/sold-banner/g) || []).length, 2, "sold banner CSS + sold 3100 only");
   assert.ok(!s.includes("1953 Ford Custom Sedan"));
   assert.ok(s.includes('<div class="sold-banner">SOLD</div>'));
   assert.ok(!s.includes("1983 Jeep CJ7") && !s.includes('id="cj7"'));
@@ -156,7 +159,7 @@ check("homepage dynamic feed: scripts, mount, count hooks, cutoff filter", () =>
     assert.ok(s.includes(`src="${f}?v=`), f + " script");
   }
   assert.ok(s.includes('id="dynamic-listings"'));
-  assert.ok(s.includes("data-car-count") && s.includes("data-sold-count") && s.includes("data-car-count-short"));
+  assert.ok(s.includes("data-car-count") && s.includes("data-car-count-short") && !s.includes("data-sold-count"));
   const dyn = read("classics-dynamic.js");
   assert.ok(dyn.includes("MUSCLE_DYNAMIC_CUTOFF") && dyn.includes("muscleListings") && dyn.includes("muscleCardHtml"));
   assert.ok(read("classics-core.js").includes('MUSCLE_DYNAMIC_CUTOFF = "2026-12-31T02:32:00Z"'));
