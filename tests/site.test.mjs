@@ -36,7 +36,7 @@ check("every public page: brand footer, disclaimer, phone, email, no broken anch
   const ids = new Set([...index.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const p of PAGES) {
     const s = read(p);
-    assert.ok(s.includes("Muscle Classics TX is not affiliated with Tape Bridge Classics."), p);
+    assert.ok(!s.includes("not affiliated with Tape Bridge Classics"), p);
     assert.ok(s.includes("(346) 675-2833") && s.includes("tel:+13466752833"), p + " phone");
     assert.ok(s.includes("sales@muscleclassicstx.com"), p + " email");
     assert.ok(!s.includes("#lot"), p + " broken #lot anchor");
