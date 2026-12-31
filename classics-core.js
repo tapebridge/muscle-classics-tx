@@ -124,8 +124,7 @@
   }
   function depositButtonHtml(l) {
     var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 675-2833 about similar units</p>';
-    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
-      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Muscle Classics TX holds the buyer\'s money in escrow until delivery; the seller/owner is paid the same day of delivery. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
+    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>';
   }
   function offerButtonHtml(l) {
     if (!l || l.status === "sold") return "";
@@ -294,8 +293,7 @@
     var offer = sold ? "" :
       '<div class="btns"><a class="btn" href="' + reserve.url + '" target="_blank" rel="noopener">Reserve — $2,500 Deposit</a>' +
       '<a class="btn alt" href="mailto:sales@muscleclassicstx.com?subject=' +
-      encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a>' +
-      '<a class="btn alt" href="payment.html">Payment options</a></div>';
+      encodeURIComponent("Offer - " + String(l.title || "")) + '">Make Offer</a></div>';
     return '<section style="padding-top:0" data-dynamic-listing-id="' + escapeHtml(l.id || "") + '">' +
       '<div class="kicker">' + (sold ? "Sold" : "Just in") + (location ? " · " + location : "") + "</div>" +
       "<h2>" + title + "</h2>" +
@@ -308,20 +306,9 @@
       (location ? '<div class="loc">' + location + "</div>" : "") +
       '<div class="price">' + price + "</div>" +
       "<p>" + (detail || title + (location ? " in " + location + "." : ".")) + "</p>" +
-      '<div class="specs">' + (vin ? '<div class="spec">VIN ' + vin + '</div>' : "") +
-      '<div class="spec">Inspected by Muscle Classics TX</div>' +
-      '<div class="spec">Title &amp; ownership verified</div>' +
-      '<div class="spec">Balance cash or wire — no financing</div>' +
-      '<div class="spec">Free delivery within 50 miles</div></div>' +
-      (sold
-        ? "<p><b>SOLD.</b> Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>"
-        : "<p>Balance by cash or wire before delivery and title transfer. Muscle Classics TX holds the buyer's money in escrow until delivery; the seller is paid the same day of delivery.</p>") +
-      '<p><b>Consignment terms:</b> Every vehicle here is sold through Muscle Classics TX — our own vehicles plus select consignment vehicles. ' +
-      'Buyers deal with Muscle Classics TX, not the owner. Titles and proof of ownership are verified, and posted vehicles are inspected by Muscle Classics TX. ' +
-      'A written consignment agreement is confirmed before a consignment vehicle is listed. Muscle Classics TX holds the buyer\'s money in escrow until delivery, ' +
-      'and the seller is paid the same day of delivery. The full price must be paid and cleared before delivery and title transfer.</p>' +
+      (sold ? "<p><b>SOLD.</b></p>" : "") +
       offer +
-      '<p style="margin-top:18px">Call <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
+      '<p style="margin-top:18px">Available 24/7 — call or text anytime: <a href="tel:+13466752833"><b>(346) 675-2833</b></a> · <a href="mailto:sales@muscleclassicstx.com"><b>sales@muscleclassicstx.com</b></a></p>' +
       "</div></div></section>";
   }
 

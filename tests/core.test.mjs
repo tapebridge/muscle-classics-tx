@@ -45,8 +45,7 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes(">Reserve</a>"));
   assert.ok(!html.includes("Reserve with $"));
   assert.ok(html.includes("buy.stripe.com"));
-  assert.ok(html.includes("Full price must be paid before vehicle delivered and title transferred"));
-  assert.ok(html.includes("holds the buyer's money in escrow until delivery"));
+  assert.ok(!/escrow|financing/i.test(html), "card clean, no escrow/financing copy");
 });
 
 check("single-photo card uses Tap to view badge and no thumbnail strip", () => {
@@ -174,7 +173,7 @@ check("muscleCardHtml matches homepage listing style: price tag, gallery, Make O
   assert.ok(c10.includes("https://buy.stripe.com/6oUbJ35OC7pq8OOexB3VC0v"), "C10 per-listing reserve link");
   assert.ok(c10.includes("VIN 1GCDC14H9GS102958"), "C10 VIN shown");
   assert.ok(html.includes("sales@muscleclassicstx.com?subject=Offer%20-%201969%20Chevrolet%20Camaro"));
-  assert.ok(html.includes("Inspected by Muscle Classics TX"));
+  assert.ok(!/escrow|consignment terms|no financing/i.test(html), "dynamic listing clean");
   assert.equal((html.match(/\$2,500/g) || []).length, 1, "only the Reserve button shows $2,500");
   assert.ok(!html.includes("sold-banner"));
   const sold = core.muscleCardHtml({ title: "X", price: 1, status: "sold", photos: ["https://x.co/a.jpg"] });

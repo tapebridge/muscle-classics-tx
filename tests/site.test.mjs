@@ -64,10 +64,13 @@ check("no inventory/payment claims that contradict the listings", () => {
     assert.ok(!/\$500(?!0)/.test(s), p + " stale $500 deposit");
     assert.ok(!/licensed|bonded/i.test(s), p + " licensed/bonded claim");
     assert.ok(!/own inventory/i.test(s), p + " own-inventory claim");
-    assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
     assert.ok(!/cash only/i.test(s), p + " stale cash-only claim");
-    assert.match(s, /escrow/i, p + " escrow");
-    assert.match(s, /free within 50 miles/i, p + " free delivery");
+    // Terms live on Buying/Payment/Sell only; listings stay clean (DW Dec 30).
+    if (["buying.html","payment.html","sell.html"].includes(p)) {
+      assert.match(s, /balance by cash or wire/i, p + " balance cash or wire");
+      assert.match(s, /escrow/i, p + " escrow");
+    }
+    if (p === "index.html") assert.ok(!/escrow|consignment terms|no financing/i.test(s), "index listings clean");
   }
 });
 
@@ -97,11 +100,10 @@ check("homepage inventory: 4 cars, directed prices/cities/order, SOLD banner, Ma
   assert.equal((s.match(/buy\.stripe\.com/g) || []).length, 3, "3 Stripe payment links");
   const soldSection = s.slice(s.indexOf('id="chevy3100"'), s.indexOf('id="how"'));
   assert.ok(!soldSection.includes("buy.stripe.com") && !soldSection.includes("Make Offer") && !soldSection.includes("reserve deposit"), "no Reserve/Make Offer/chip on sold 3100");
-  assert.equal((s.match(/Inspected by Muscle Classics TX/g) || []).length >= 4, true);
-  assert.equal((s.match(/Title &amp; ownership verified/g) || []).length, 4);
+  assert.ok(!s.includes('class="specs"'), "no spec chips under listings");
 });
 
-check("consignment terms clear on Sell page and every listing", () => {
+check("consignment terms clear on Sell page only, listings clean", () => {
   const phrases = [
     "our own vehicles plus select consignment vehicles",
     "Buyers deal with Muscle Classics TX, not the owner",
@@ -115,10 +117,9 @@ check("consignment terms clear on Sell page and every listing", () => {
   assert.match(sell, /[Tt]itles and proof of ownership are verified/, "sell.html titles verified");
   assert.match(sell, /inspected by Muscle Classics TX/, "sell.html inspected");
   const index = read("index.html");
-  assert.equal((index.match(/Consignment terms:/g) || []).length, 4, "terms on all 4 listings");
-  for (const phrase of phrases) assert.ok(index.includes(phrase), "index.html: " + phrase);
+  assert.ok(!index.includes("Consignment terms:"), "no consignment paragraph under listings");
   const core = read("classics-core.js");
-  for (const phrase of phrases) assert.ok(core.includes(phrase), "classics-core.js: " + phrase);
+  assert.ok(!core.includes("Consignment terms:"), "no consignment paragraph in dynamic template");
 });
 
 check("accessibility basics: lang, one h1, img alt, keyboard gallery, focus styles", () => {
